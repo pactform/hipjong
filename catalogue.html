@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="HIPJONG printable product catalogue — modern mahjong, pool, poker, roulette, foosball, chess, and ping pong tables.">
+    <meta name="theme-color" content="#F8F6F0">
+    <title>Catalogue - HIPJONG</title>
+
+    <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=3">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --green: #204C39;
+            --green-dark: #153526;
+            --red: #AF3E2B;
+            --cream: #F8F6F0;
+            --border: #E2DDD3;
+            --ink: #221A15;
+            --muted: #595552;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+            line-height: 1.55;
+        }
+        .cat-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--green);
+            color: #fff;
+            padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .cat-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .cat-bar img { height: 30px; width: auto; display: block; }
+        .cat-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .cat-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 8px;
+            font: 600 0.85rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+        }
+        .cat-btn-print {
+            background: #fff;
+            color: var(--green);
+        }
+        .cat-btn-print:hover { opacity: 0.92; }
+        .cat-btn-back {
+            background: rgba(248, 246, 240, 0.14);
+            border-color: rgba(248, 246, 240, 0.32);
+            color: var(--cream);
+        }
+        .cat-btn-back:hover { background: rgba(248, 246, 240, 0.24); }
+
+        .cat-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 4rem;
+        }
+        .cat-cover {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .cat-cover-logo { height: 42px; width: auto; margin-bottom: 1.25rem; display: block; }
+        .cat-cover h1 {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-style: italic;
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+        }
+        .cat-cover p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-top: 0.75rem;
+            max-width: 48ch;
+        }
+        .cat-meta {
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .cat-section { margin-bottom: 2.75rem; }
+        .cat-section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--green);
+            padding-bottom: 0.65rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1.5px solid var(--green);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .cat-section-count {
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        .cat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .cat-img-box {
+            background: var(--cream);
+            aspect-ratio: 16 / 10;
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .cat-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            display: block;
+        }
+        .cat-body {
+            padding: 1rem 1.15rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .cat-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 0.45rem;
+        }
+        .cat-card h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .cat-card h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .cat-card h3 a:hover { color: var(--green); text-decoration: underline; }
+        .cat-price {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--red);
+            white-space: nowrap;
+        }
+        .cat-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.65rem;
+        }
+        .cat-spec {
+            font-size: 0.75rem;
+            color: var(--ink);
+            margin-top: auto;
+            padding-top: 0.55rem;
+            border-top: 1px solid #EFECE6;
+        }
+
+        @media (max-width: 720px) {
+            .cat-grid { grid-template-columns: 1fr; }
+            .cat-meta { text-align: left; }
+        }
+        @media print {
+            body { background: #fff; }
+            .cat-bar { display: none !important; }
+            .cat-wrap { max-width: none; padding: 0; }
+            .cat-cover { border: none; border-bottom: 2px solid var(--green); padding: 0 0 1.25rem; margin-bottom: 1.5rem; }
+            .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+            .cat-img-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <header class="cat-bar">
+        <div class="cat-bar-left">
+            <a href="index.html" aria-label="HIPJONG - home">
+                <img src="hipjong-logo-light.png" alt="HIPJONG" width="1000" height="299">
+            </a>
+        </div>
+        <div class="cat-bar-actions">
+            <button type="button" id="print-catalogue-btn" class="cat-btn cat-btn-print">Save / Print PDF</button>
+            <a href="shop.html" class="cat-btn cat-btn-back">&larr; Shop</a>
+        </div>
+    </header>
+
+    <main class="cat-wrap">
+        <section class="cat-cover">
+            <div>
+                <img class="cat-cover-logo" src="hipjong-logo.png" alt="HIPJONG" width="1000" height="299">
+                <h1>HIPJONG</h1>
+                <p>Game nights, elevated. Mahjong just got hipper.</p>
+            </div>
+            <div class="cat-meta">
+                <div id="cat-total-count"></div>
+                <div>hello@hipjong.com</div>
+            </div>
+        </section>
+
+        <div id="catalogue-root"></div>
+    </main>
+
+    <script src="product-data.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            var products = window.HIPJONG_PRODUCTS || [];
+            var root = document.getElementById('catalogue-root');
+            var countEl = document.getElementById('cat-total-count');
+            if (countEl) countEl.textContent = products.length + ' Tables';
+
+            function esc(str) {
+                return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+                });
+            }
+
+            var order = [
+                'Mahjong Tables',
+                'Billiard Tables',
+                'Poker Tables',
+                'Roulette Tables',
+                'Foosball Tables',
+                'Chess Tables',
+                'Ping Pong Tables'
+            ];
+
+            var grouped = {};
+            products.forEach(function (p) {
+                var cat = p.category || 'Other Tables';
+                if (!grouped[cat]) grouped[cat] = [];
+                grouped[cat].push(p);
+            });
+
+            var categories = order.filter(function (c) { return grouped[c] && grouped[c].length; });
+            Object.keys(grouped).forEach(function (c) {
+                if (categories.indexOf(c) === -1) categories.push(c);
+            });
+
+            var html = '';
+            categories.forEach(function (cat) {
+                var list = grouped[cat];
+                html += '<section class="cat-section">'
+                    + '<h2 class="cat-section-title"><span>' + esc(cat) + '</span>'
+                    + '<span class="cat-section-count">' + list.length + '</span></h2>'
+                    + '<div class="cat-grid">';
+
+                list.forEach(function (p) {
+                    var img = (p.galleryImgs && p.galleryImgs[0]) || p.primaryImg || '';
+                    var dim = (p.features || []).find(function (f) { return /^Dimensions/i.test(f); }) || '';
+                    html += '<article class="cat-card">'
+                        + '<div class="cat-img-box">'
+                        + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' : '')
+                        + '</div>'
+                        + '<div class="cat-body">'
+                        + '<div class="cat-card-head">'
+                        + '<h3><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a></h3>'
+                        + '<span class="cat-price">' + esc(p.priceLabel) + '</span>'
+                        + '</div>'
+                        + '<p class="cat-desc">' + esc(p.description) + '</p>'
+                        + (dim ? '<div class="cat-spec">' + esc(dim) + '</div>' : '')
+                        + '</div></article>';
+                });
+
+                html += '</div></section>';
+            });
+
+            root.innerHTML = html;
+
+            document.getElementById('print-catalogue-btn').addEventListener('click', function () {
+                window.print();
+            });
+        })();
+    </script>
+</body>
+</html>

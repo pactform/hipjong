@@ -33,9 +33,7 @@
     if (!('IntersectionObserver' in window)) return;
 
     // How long (ms) an element must stay IN view before it fades in.
-    var ENTER_DELAY = 200;
-    // How long (ms) an element must stay OUT of view before it fades out.
-    var EXIT_DELAY = 600;
+    var ENTER_DELAY = 30;
 
     var prefersReducedMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,9 +50,14 @@
             return;
         }
 
-        // Tracks any pending timer per element (either an "enter" or an
-        // "exit" timer), so it can be cancelled if the element crosses
-        // back over the viewport edge before the timer fires.
+        // Immediately reveal elements already visible in the initial viewport
+        targets.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+                el.classList.add('active');
+            }
+        });
+
         var pendingTimers = new WeakMap();
 
         var observer = new IntersectionObserver(function (entries) {
@@ -68,29 +71,25 @@
                 }
 
                 if (entry.isIntersecting) {
-                    // Just entered: wait a beat, then fade in.
                     timer = window.setTimeout(function () {
                         el.classList.add('active');
                         pendingTimers.delete(el);
+                        observer.unobserve(el);
                     }, ENTER_DELAY);
-                } else {
-                    // Just left: wait a bit longer, then fade out.
-                    timer = window.setTimeout(function () {
-                        el.classList.remove('active');
-                        pendingTimers.delete(el);
-                    }, EXIT_DELAY);
+                    pendingTimers.set(el, timer);
                 }
-                pendingTimers.set(el, timer);
             });
         }, {
             root: null,
-            // Trigger a little before the element fully reaches the edge,
-            // matching the feel of the original one-shot reveal.
-            rootMargin: '0px 0px -8% 0px',
-            threshold: 0.12
+            rootMargin: '0px 0px -2% 0px',
+            threshold: 0.04
         });
 
-        targets.forEach(function (el) { observer.observe(el); });
+        targets.forEach(function (el) {
+            if (!el.classList.contains('active')) {
+                observer.observe(el);
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

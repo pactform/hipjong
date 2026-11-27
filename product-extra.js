@@ -9,13 +9,14 @@
     function injectStyle() {
         if (document.getElementById('hj-product-extra-style')) return;
         var css = ''
-            + '#product-thumbs{display:flex;gap:.6rem;margin-top:.75rem;}'
-            + '#product-thumbs button{width:64px;height:64px;padding:0;border-radius:0;'
-            + 'overflow:hidden;cursor:pointer;background:var(--cream-deep,#E6E1D8);'
-            + 'border:2px solid transparent;}'
+            + '#product-thumbs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem;}'
+            + '#product-thumbs button{width:68px;height:54px;padding:4px;border-radius:0;'
+            + 'overflow:hidden;cursor:pointer;background:var(--cream,#F8F6F0);'
+            + 'border:1.5px solid #E8E4DC;transition:border-color .2s ease;}'
             + '#product-thumbs button.active{border-color:var(--brand-green,#204C39);}'
-            + '#product-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}'
-            + '#product-thumbs button.thumb-placeholder{cursor:default;display:flex;'
+            + '#product-thumbs button:hover:not(:disabled){border-color:var(--brand-green,#204C39);}'
+            + '#product-thumbs img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;}'
+            + '#product-thumbs button.thumb-placeholder{cursor:default;display:flex;padding:0;'
             + 'align-items:center;justify-content:center;'
             + 'background:repeating-linear-gradient(45deg,#EDE9E0,#EDE9E0 6px,#E4DFD4 6px,#E4DFD4 12px);'
             + 'border:1px dashed #B9B2A4;}'
@@ -28,9 +29,11 @@
             + '.hj-related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));'
             + 'gap:1.25rem;}'
             + '.hj-related-card{display:block;text-decoration:none;color:inherit;'
-            + 'border:1px solid var(--border-color,#D6D2CA);border-radius:0;overflow:hidden;}'
-            + '.hj-related-card img{width:100%;aspect-ratio:4/3;object-fit:cover;'
-            + 'background:var(--cream-deep,#E6E1D8);display:block;}'
+            + 'border:1px solid var(--border-color,#D6D2CA);border-radius:0;overflow:hidden;background:var(--white,#fff);}'
+            + '.hj-related-img{width:100%;aspect-ratio:4/3;background:var(--cream,#F8F6F0);'
+            + 'padding:.65rem;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #EFECE6;}'
+            + '.hj-related-img img{width:100%;height:100%;object-fit:contain;background:transparent;'
+            + 'mix-blend-mode:multiply;display:block;}'
             + '.hj-related-placeholder{width:100%;aspect-ratio:4/3;display:flex;'
             + 'align-items:center;justify-content:center;'
             + 'background:repeating-linear-gradient(45deg,#EDE9E0,#EDE9E0 8px,#E4DFD4 8px,#E4DFD4 16px);'
@@ -126,7 +129,7 @@
         var html = '<h2>You might also like</h2><div class="hj-related-grid">';
         related.forEach(function (p) {
             var thumbHtml = p.primaryImg
-                ? '<img src="' + escapeHtml(p.primaryImg) + '" alt="' + escapeHtml(p.name) + '">'
+                ? '<div class="hj-related-img"><img src="' + escapeHtml(p.primaryImg) + '" alt="' + escapeHtml(p.name) + '"></div>'
                 : '<div class="hj-related-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>';
             html += '<a class="hj-related-card" href="product.html?id=' + encodeURIComponent(p.id) + '">'
                 + thumbHtml
@@ -142,7 +145,7 @@
             html += '<h3 style="font-family: var(--font-display, inherit); font-size: 1.1rem; font-weight: 500; color: var(--text-muted, #595552); margin: 2.5rem 0 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color, #D6D2CA);">Or try something different</h3>';
             html += '<div class="hj-related-grid">';
             html += '<a class="hj-related-card" style="border-color: var(--brand-green, #204C39); border-width: 2px;" href="product.html?id=' + encodeURIComponent(rouletteTable.id) + '">'
-                + '<img src="' + escapeHtml(rouletteTable.primaryImg) + '" alt="' + escapeHtml(rouletteTable.name) + '">'
+                + '<div class="hj-related-img"><img src="' + escapeHtml(rouletteTable.primaryImg) + '" alt="' + escapeHtml(rouletteTable.name) + '"></div>'
                 + '<div class="hj-related-card-body">'
                 + '<div class="hj-related-card-name">' + escapeHtml(rouletteTable.name) + '</div>'
                 + '<div class="hj-related-card-price">' + escapeHtml(rouletteTable.priceLabel) + '</div>'

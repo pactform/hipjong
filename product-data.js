@@ -41,7 +41,7 @@ window.HIPJONG_PRODUCTS = [
         ],
         description: "Bring a fresh perspective to a classic game. Lucent features a striking transparent frame, clean lines, and a sleek, open design that makes it a statement piece for modern living and entertainment spaces. Built to bring people together, one game at a time.",
         features: [
-            "Dimensions (W × D × H): 59.8 × 47.2 × 32.2 in / 152 x 268 x 82 cm",
+            "Dimensions (W × D × H): 59.8 × 105.5 × 32.2 in / 152 × 268 × 82 cm",
             "Regulation-inspired play surface",
             "Glass frame and legs, orange felt playing surface",
             "Fits standard cue sets",
@@ -449,7 +449,7 @@ window.HIPJONG_PRODUCTS = [
         priceLabel: "$1,549",
         category: "Poker Tables",
         primaryImg: "orbit1.png",
-        hoverImg: "",
+        hoverImg: "orbit2.png",
         galleryImgs: [
             "orbit1.png",
             "orbit2.png",
@@ -758,7 +758,7 @@ window.HIPJONG_PRODUCTS = [
         name: "PEBBLE MAHJONG TABLE",
         price: 0,
         priceLabel: "Price TBC",
-        category: "Poker Tables",
+        category: "Mahjong Tables",
         primaryImg: "peb1.png",
         hoverImg: "peb2.png",
         galleryImgs: [
@@ -769,7 +769,7 @@ window.HIPJONG_PRODUCTS = [
         ],
         description: "Pebble brings a softer, more residential character to the traditional game table. Rounded edges, a broad playing surface and an integrated base give it the presence of a considered furniture piece rather than purely gaming equipment. Its understated silhouette makes it easy to place in contemporary homes, lounges and private entertainment spaces.",
         features: [
-            "Dimensions (W × D × H): 62.2 × 62.2 × 30 in / 120 × 120 × 76 cm",
+            "Dimensions (W × D × H): 47.2 × 47.2 × 29.9 in / 120 × 120 × 76 cm",
             "Generous square playing surface with softly rounded corners",
             "Integrated base design creates a clean and furniture-like appearance",
             "Customizable (please contact us for more info)",

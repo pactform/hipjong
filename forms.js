@@ -18,13 +18,23 @@
     }
 
     function showNote(form, message, isError) {
-        var note = form.querySelector('.hj-form-feedback');
+        var isNewsletter = form.classList.contains('newsletter-form');
+        var container = isNewsletter ? form.parentNode : form;
+        var note = container ? container.querySelector('.hj-form-feedback') : null;
         if (!note) {
             note = document.createElement('p');
             note.className = 'hj-form-feedback';
-            note.style.marginTop = '0.75rem';
-            note.style.fontSize = '0.85rem';
-            form.appendChild(note);
+            note.setAttribute('role', 'status');
+            note.setAttribute('aria-live', 'polite');
+            if (isNewsletter && form.parentNode) {
+                note.style.margin = '-0.75rem 0 1.25rem';
+                note.style.fontSize = '0.82rem';
+                form.insertAdjacentElement('afterend', note);
+            } else {
+                note.style.marginTop = '0.75rem';
+                note.style.fontSize = '0.85rem';
+                form.appendChild(note);
+            }
         }
         note.textContent = message;
         note.style.color = isError ? '#AF3E2B' : '#204C39';

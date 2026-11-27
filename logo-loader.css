@@ -54,8 +54,8 @@
 
     /* Exit: curtain lifts, then visibility flips off */
     transition:
-        transform 0.85s cubic-bezier(0.77, 0, 0.18, 1),
-        visibility 0s linear 0.85s;
+        transform 0.45s cubic-bezier(0.77, 0, 0.18, 1),
+        visibility 0s linear 0.45s;
 }
 
 html.is-loading .page-loader {

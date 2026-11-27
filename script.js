@@ -38,6 +38,7 @@
                 overlay.classList.add('active');
                 toggle.classList.add('active');
                 toggle.setAttribute('aria-expanded', 'true');
+                toggle.setAttribute('aria-label', 'Close menu');
                 document.body.classList.add('nav-open');
                 // Fokus ke link pertama untuk pengguna keyboard
                 var first = drawer.querySelector('a, button');
@@ -49,6 +50,7 @@
                 overlay.classList.remove('active');
                 toggle.classList.remove('active');
                 toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Open menu');
                 document.body.classList.remove('nav-open');
                 window.scrollTo(0, lastScroll);
                 if (returnFocus) { toggle.focus({ preventScroll: true }); }
@@ -75,7 +77,7 @@
                saat drawer terbuka, drawer harus ikut tertutup —
                kalau tidak, body tetap terkunci dan halaman
                terlihat "tidak bisa di-scroll". */
-            var mq = window.matchMedia('(min-width: 1025px)');
+            var mq = window.matchMedia('(min-width: 901px)');
             var handleMQ = function (e) {
                 if (e.matches && isOpen()) { closeMenu(false); }
             };
@@ -190,6 +192,13 @@
             if (a.getAttribute('href') === path) {
                 a.setAttribute('aria-current', 'page');
             }
+        });
+
+        /* Prevent dead placeholder social links from jumping the page to top */
+        document.querySelectorAll('.social-icons a[href="#"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+            });
         });
     });
 })();

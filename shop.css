@@ -4,13 +4,17 @@
 
 .card-image-wrapper {
     position: relative;
+    background-color: var(--cream, #F8F6F0);
+    border: 1px solid #EFECE6;
 }
 
 /* Empat foto ditumpuk penuh, bergantian lewat class .is-active (lihat script auto-rotate) */
 .card-image-wrapper .card-photo {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Ubah menjadi 'contain' jika gambar meja terlihat terpotong */
+    object-fit: contain;
+    padding: 0.75rem;
+    mix-blend-mode: multiply;
     position: absolute;
     top: 0;
     left: 0;
@@ -33,6 +37,7 @@
     border: 1px dashed #B9B2A4;
     text-align: center;
     padding: 1rem;
+    mix-blend-mode: normal;
     box-sizing: border-box;
 }
 
@@ -46,4 +51,88 @@
 /* Efek Zoom in sedikit saat di-hover (opsional, bisa dihapus kalau tidak suka) */
 .collection-card:hover .card-image-wrapper .card-photo.is-active {
     transform: scale(1.05);
+}
+
+.collection-card a.card-text {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    flex: 1;
+}
+
+/* Mobile 2-column grid so 47 products are easy to scan without endless scrolling */
+@media (max-width: 600px) {
+    .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 0.75rem;
+    }
+
+    .card-image-wrapper {
+        margin-bottom: 0.7rem;
+    }
+
+    .card-image-wrapper .card-photo {
+        padding: 0.4rem;
+    }
+
+    .card-info {
+        gap: 0.45rem;
+        align-items: flex-start;
+    }
+
+    .card-text h3 {
+        font-size: 0.82rem;
+        line-height: 1.3;
+    }
+
+    .card-price {
+        font-size: 0.78rem;
+        margin-top: 0.2rem;
+    }
+
+    .card-arrow-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Back-to-top icon button positioned cleanly above floating Ask AI button */
+.hj-back-top {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    z-index: 9980;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-color, #D6D2CA);
+    background: var(--cream, #F8F6F0);
+    color: var(--text-dark, #221A15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.hj-back-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.hj-back-top:hover {
+    background: var(--white, #FFFFFF);
+}
+
+@media (max-width: 480px) {
+    .hj-back-top {
+        right: calc(0.75rem + env(safe-area-inset-right, 0px));
+        bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
 }

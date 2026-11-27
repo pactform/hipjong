@@ -53,21 +53,21 @@
             }
 
             card.innerHTML = 
-                '<div class="card-image-wrapper">' +
+                '<a href="product.html?id=' + encodeURIComponent(product.id) + '" class="card-image-wrapper" aria-label="View ' + product.name + '">' +
                     imageHtml +
-                '</div>' +
+                '</a>' +
                 '<div class="card-info">' +
-                    '<div class="card-text">' +
+                    '<a href="product.html?id=' + encodeURIComponent(product.id) + '" class="card-text">' +
                         '<h3>' + product.name + '</h3>' +
                         '<span class="card-price">' + product.priceLabel + '</span>' +
-                    '</div>' +
-                    '<a href="product.html?id=' + product.id + '" class="card-arrow-btn ' + product.arrowColor + '" aria-label="View ' + product.name + '">&rarr;</a>' +
+                    '</a>' +
+                    '<a href="product.html?id=' + encodeURIComponent(product.id) + '" class="card-arrow-btn ' + product.arrowColor + '" aria-label="View ' + product.name + '">&rarr;</a>' +
                 '</div>';
             
             grid.appendChild(card);
-            
-            // Trigger reflow kecil agar animasi reveal (jika ada) tetap berjalan
-            setTimeout(function() { card.style.opacity = 1; card.style.transform = 'scale(1)'; }, 50);
+            card.classList.add('active');
+            card.style.opacity = 1;
+            card.style.transform = 'scale(1)';
         });
 
         var cards = grid.querySelectorAll('.collection-card');
@@ -118,7 +118,10 @@
             mahjong: 'mahjong tables',
             poker: 'poker tables',
             billiard: 'pool tables',
-            foosball: 'foosball table'
+            pool: 'pool tables',
+            roulette: 'roulette tables',
+            foosball: 'foosball table',
+            other: 'other tables'
         };
         var catParam = new URLSearchParams(window.location.search).get('cat');
         var targetLabel = catParam ? catMap[catParam.toLowerCase()] : null;
@@ -134,5 +137,24 @@
         Array.prototype.forEach.call(chips, function (c) { c.classList.remove('is-active'); });
         active.classList.add('is-active');
         applyFilter(active);
+
+        /* Floating back-to-top icon button for long catalog browsing */
+        if (!document.querySelector('.hj-back-top')) {
+            var topBtn = document.createElement('button');
+            topBtn.type = 'button';
+            topBtn.className = 'hj-back-top';
+            topBtn.setAttribute('aria-label', 'Back to top');
+            topBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+            topBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            document.body.appendChild(topBtn);
+
+            var toggleTopBtn = function () {
+                topBtn.classList.toggle('is-visible', window.scrollY > 600);
+            };
+            window.addEventListener('scroll', toggleTopBtn, { passive: true });
+            toggleTopBtn();
+        }
     });
 })();

@@ -92,7 +92,7 @@
     var typing = add('bot', '<span class="hj-typing" aria-label="Typing"><i></i><i></i><i></i></span>', true);
 
     var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 30000);
+    var timer = setTimeout(function () { ctrl.abort(); }, 12000);
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

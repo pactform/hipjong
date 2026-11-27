@@ -46,13 +46,15 @@
         .card-image-wrapper .card-photo {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            padding: 0.75rem;
+            mix-blend-mode: multiply;
             position: absolute;
             top: 0;
             left: 0;
             opacity: 0;
             z-index: 1;
-            transition: opacity 0.8s ease-in-out;
+            transition: opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
         }
 
         .card-image-wrapper .card-photo.is-active {
@@ -146,11 +148,11 @@
     </div>
 </div>
     <header class="navbar">
-        <a href="index.html" class="logo" aria-label="HIPJONG - beranda">
+        <a href="index.html" class="logo" aria-label="HIPJONG - home">
                 <img class="logo-img" src="hipjong-logo-light.png" alt="HIPJONG" width="1000" height="299">
             </a>
 
-        <nav class="nav-links" id="primary-nav" aria-label="Menu utama">
+        <nav class="nav-links" id="primary-nav" aria-label="Main menu">
             <a href="shop.html">Shop</a>
             <a href="about.html">About</a>
             <a href="how-it-works.html">How It Works</a>
@@ -182,7 +184,7 @@
             </a>
         </div>
 
-        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
             <span></span>
             <span></span>
             <span></span>
@@ -195,7 +197,7 @@
                 <span class="eyebrow reveal">OUR COLLECTION</span>
                 <div class="hero-head">
                     <h1 class="reveal">Shop all tables</h1>
-                    <a href="shop.html" class="btn-catalogue reveal">Download Catalogue &rarr;</a>
+                    <a href="catalogue.html" class="btn-catalogue reveal">Download Catalogue &rarr;</a>
                 </div>
                 <p class="reveal">One table. Every vibe.</p>
             </div>
@@ -215,10 +217,10 @@
             <div class="collections-grid reveal-group">
                 <div class="collection-card reveal-scale">
                     <div class="card-image-wrapper">
-                        <img src="Prism1.png" alt="Lorem Table No.1" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Prism2.png" alt="Lorem Table No.1 - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <img src="Prism3.png" alt="Lorem Table No.1 - view 3" class="card-photo" loading="lazy" decoding="async">
-                        <img src="Prism4.png" alt="Lorem Table No.1 - view 4" class="card-photo" loading="lazy" decoding="async">
+                        <img src="Prism1.png" alt="PRISM MAHJONG" class="card-photo is-active" loading="lazy" decoding="async">
+                        <img src="Prism2.png" alt="PRISM MAHJONG - view 2" class="card-photo" loading="lazy" decoding="async">
+                        <img src="Prism3.png" alt="PRISM MAHJONG - view 3" class="card-photo" loading="lazy" decoding="async">
+                        <img src="Prism4.png" alt="PRISM MAHJONG - view 4" class="card-photo" loading="lazy" decoding="async">
                     </div>
                     <div class="card-info">
                         <div class="card-text">
@@ -226,14 +228,14 @@
                             <p>Automatic. Ultra-quiet.</p>
                             <span class="card-price">$1,299</span>
                         </div>
-                        <a href="product.html?id=1" class="card-arrow-btn beige" aria-label="View Lorem Table No.1">&rarr;</a>
+                        <a href="product.html?id=1" class="card-arrow-btn beige" aria-label="View PRISM MAHJONG">&rarr;</a>
                     </div>
                 </div>
                 
                 <div class="collection-card reveal-scale">
                     <div class="card-image-wrapper">
-                        <img src="Lucent1.png" alt="Lorem Table No.2" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Lucent2.png" alt="Lorem Table No.2 - view 2" class="card-photo" loading="lazy" decoding="async">
+                        <img src="Lucent1.png" alt="LUCENT POOL TABLE" class="card-photo is-active" loading="lazy" decoding="async">
+                        <img src="Lucent2.png" alt="LUCENT POOL TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                     </div>
@@ -243,14 +245,14 @@
                             <p>Classic game, modern build.</p>
                             <span class="card-price">$1,499</span>
                         </div>
-                        <a href="product.html?id=2" class="card-arrow-btn pink" aria-label="View Lorem Table No.2">&rarr;</a>
+                        <a href="product.html?id=2" class="card-arrow-btn pink" aria-label="View LUCENT POOL TABLE">&rarr;</a>
                     </div>
                 </div>
                 
                 <div class="collection-card reveal-scale">
                     <div class="card-image-wrapper">
-                        <img src="eclipse1.png" alt="Lorem Table No.3" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="eclipse2.png" alt="Lorem Table No.3 - view 2" class="card-photo" loading="lazy" decoding="async">
+                        <img src="eclipse1.png" alt="ECLIPSE POKER TABLE" class="card-photo is-active" loading="lazy" decoding="async">
+                        <img src="eclipse2.png" alt="ECLIPSE POKER TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                     </div>
@@ -260,14 +262,14 @@
                             <p>Long nights, one more hand.</p>
                             <span class="card-price">$1,599</span>
                         </div>
-                        <a href="product.html?id=3" class="card-arrow-btn blue" aria-label="View Lorem Table No.3">&rarr;</a>
+                        <a href="product.html?id=3" class="card-arrow-btn blue" aria-label="View ECLIPSE POKER TABLE">&rarr;</a>
                     </div>
                 </div>
                 
                 <div class="collection-card reveal-scale">
                     <div class="card-image-wrapper">
-                        <img src="Rally1.png" alt="Lorem Table No.4" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Rally2.png" alt="Lorem Table No.4 - view 2" class="card-photo" loading="lazy" decoding="async">
+                        <img src="Rally1.png" alt="RALLY FOOSBALL TABLE" class="card-photo is-active" loading="lazy" decoding="async">
+                        <img src="Rally2.png" alt="RALLY FOOSBALL TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                     </div>
@@ -277,14 +279,14 @@
                             <p>Fast, social, always on.</p>
                             <span class="card-price">$1,399</span>
                         </div>
-                        <a href="product.html?id=4" class="card-arrow-btn beige" aria-label="View Lorem Table No.4">&rarr;</a>
+                        <a href="product.html?id=4" class="card-arrow-btn beige" aria-label="View RALLY FOOSBALL TABLE">&rarr;</a>
                     </div>
                 </div>
                 
                 <div class="collection-card reveal-scale">
                     <div class="card-image-wrapper">
-                        <img src="monaco1.png" alt="Lorem Table No.5" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="monaco2.png" alt="Lorem Table No.5 - view 2" class="card-photo" loading="lazy" decoding="async">
+                        <img src="monaco1.png" alt="MONACO ROULETTE TABLE" class="card-photo is-active" loading="lazy" decoding="async">
+                        <img src="monaco2.png" alt="MONACO ROULETTE TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                         <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
                     </div>
@@ -294,36 +296,14 @@
                             <p>More ways to gather.</p>
                             <span class="card-price">$1,699</span>
                         </div>
-                        <a href="product.html?id=5" class="card-arrow-btn pink" aria-label="View Lorem Table No.5">&rarr;</a>
+                        <a href="product.html?id=5" class="card-arrow-btn pink" aria-label="View MONACO ROULETTE TABLE">&rarr;</a>
                     </div>
                 </div>
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
-                        <img src="roulette table.png" alt="Lorem Table No.5" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="roulette hover.png" alt="Lorem Table No.5 - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-text">
-                            <h3>MONACO ROULETTE TABLE</h3>
-                            <p>More ways to gather.</p>
-                            <span class="card-price">$1,699</span>
-                        </div>
-                        <a href="product.html?id=5" class="card-arrow-btn pink" aria-label="View Lorem Table No.5">&rarr;</a>
-                    </div>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <div class="footer-decoration left-deco" aria-hidden="true">
-            <img src="batu-mahjong-kiri.png" alt="" loading="lazy">
-        </div>
-        <div class="footer-decoration right-deco" aria-hidden="true">
-            <img src="batu-mahjong-kanan.png" alt="" loading="lazy">
-        </div>
-
         <div class="footer-top reveal-group">
             <div class="footer-column brand-col reveal">
                 <h3 class="footer-logo"><img class="footer-logo-img" src="hipjong-logo.png" alt="HIPJONG" width="1000" height="299" loading="lazy"></h3>
@@ -338,7 +318,7 @@
                     <li><a href="shop.html?cat=mahjong">Mahjong Tables</a></li>
                     <li><a href="shop.html?cat=poker">Poker Tables</a></li>
                     <li><a href="shop.html?cat=billiard">Pool Tables</a></li>
-                    <li><a href="shop.html?cat=foosball">Other Tables</a></li>
+                    <li><a href="shop.html?cat=other">Other Tables</a></li>
                 </ul>
             </div>
 
@@ -410,10 +390,12 @@
             }
             ready(function () {
                 document.querySelectorAll('.card-image-wrapper').forEach(function (wrap) {
+                    var card = wrap.closest('.collection-card');
                     var photos = wrap.querySelectorAll('.card-photo');
                     if (photos.length < 2) return;
                     var idx = 0;
                     setInterval(function () {
+                        if (card && card.style.display === 'none') return;
                         photos[idx].classList.remove('is-active');
                         idx = (idx + 1) % photos.length;
                         photos[idx].classList.add('is-active');

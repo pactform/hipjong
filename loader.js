@@ -18,9 +18,12 @@
     var reduceMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    var hasSeen = false;
+    try { hasSeen = sessionStorage.getItem('hj_loader_seen') === '1'; } catch (e) {}
+
     // Tweak these two numbers to make the loader shorter / longer
-    var MIN_MS = reduceMotion ? 400 : 1300;   // minimum time on screen
-    var MAX_MS = 8000;                        // never longer than this
+    var MIN_MS = reduceMotion ? 150 : (hasSeen ? 180 : 600);
+    var MAX_MS = 3000;
 
     var startedAt = Date.now();
     var finished = false;
@@ -35,10 +38,11 @@
     function finish() {
         if (finished) return;
         finished = true;
+        try { sessionStorage.setItem('hj_loader_seen', '1'); } catch (e) {}
         root.classList.remove('is-loading');
         root.classList.add('is-loaded');
         // Take the overlay out of the DOM once its exit transition is done
-        setTimeout(removeOverlay, 1200);
+        setTimeout(removeOverlay, 600);
     }
 
     function onPageReady() {

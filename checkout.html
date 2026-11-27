@@ -120,8 +120,8 @@
             border-bottom: 1px solid var(--border-color, #D6D2CA);
         }
         .order-summary-card .summary-item img {
-            width: 52px; height: 52px; object-fit: cover; border-radius: 4px;
-            background: var(--cream-deep, #E6E1D8); flex-shrink: 0;
+            width: 56px; height: 48px; object-fit: contain; padding: 3px; border-radius: 0;
+            background: var(--cream, #F8F6F0); border: 1px solid #EFECE6; mix-blend-mode: multiply; flex-shrink: 0;
         }
         .order-summary-card .summary-item .name { font-size: .88rem; font-weight: 600; color: var(--text-dark, #221A15); }
         .order-summary-card .summary-item .meta { font-size: .8rem; color: var(--text-muted, #8a8378); margin-top: .15rem; }
@@ -467,13 +467,6 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-decoration left-deco" aria-hidden="true">
-            <img src="batu-mahjong-kiri.png" alt="" loading="lazy">
-        </div>
-        <div class="footer-decoration right-deco" aria-hidden="true">
-            <img src="batu-mahjong-kanan.png" alt="" loading="lazy">
-        </div>
-
         <div class="footer-top reveal-group">
             <div class="footer-column brand-col reveal">
                 <h3 class="footer-logo"><img class="footer-logo-img" src="hipjong-logo.png" alt="HIPJONG" width="1000" height="299" loading="lazy"></h3>
@@ -488,7 +481,7 @@
                     <li><a href="shop.html?cat=mahjong">Mahjong Tables</a></li>
                     <li><a href="shop.html?cat=poker">Poker Tables</a></li>
                     <li><a href="shop.html?cat=billiard">Pool Tables</a></li>
-                    <li><a href="shop.html?cat=foosball">Other Tables</a></li>
+                    <li><a href="shop.html?cat=other">Other Tables</a></li>
                 </ul>
             </div>
 
@@ -561,17 +554,30 @@
                 return '$' + n.toLocaleString('en-US');
             }
 
+            function formatTotal(data) {
+                if (data.hasTbc) {
+                    return data.subtotal > 0 ? money(data.subtotal) + ' + Price TBC' : 'Price TBC';
+                }
+                return money(data.subtotal);
+            }
+
             function getCartWithProducts() {
                 var cart = HipjongCart.getCart();
                 var rows = [];
                 var subtotal = 0;
+                var hasTbc = false;
                 cart.forEach(function (item) {
                     var product = HIPJONG_PRODUCTS.find(function (p) { return p.id === item.id; });
                     if (!product) return;
-                    subtotal += product.price * item.qty;
-                    rows.push({ product: product, item: item });
+                    var isTbc = !product.price || product.price <= 0;
+                    if (isTbc) {
+                        hasTbc = true;
+                    } else {
+                        subtotal += product.price * item.qty;
+                    }
+                    rows.push({ product: product, item: item, isTbc: isTbc });
                 });
-                return { rows: rows, subtotal: subtotal };
+                return { rows: rows, subtotal: subtotal, hasTbc: hasTbc };
             }
 
             function renderSummaryItems(container, rows) {
@@ -579,13 +585,14 @@
                 rows.forEach(function (row) {
                     var el = document.createElement('div');
                     el.className = 'summary-item';
+                    var lineText = row.isTbc ? row.product.priceLabel : money(row.product.price * row.item.qty);
                     el.innerHTML =
                         '<img src="' + row.product.primaryImg + '" alt="' + row.product.name + '">' +
                         '<div>' +
                             '<div class="name">' + row.product.name + '</div>' +
                             '<div class="meta">Qty ' + row.item.qty + ' &times; ' + row.product.priceLabel + '</div>' +
                         '</div>' +
-                        '<div class="line-total">' + money(row.product.price * row.item.qty) + '</div>';
+                        '<div class="line-total">' + lineText + '</div>';
                     container.appendChild(el);
                 });
             }
@@ -612,14 +619,15 @@
                 lines.push('------------------------------');
 
                 data.rows.forEach(function (row, i) {
+                    var lineText = row.isTbc ? row.product.priceLabel : money(row.product.price * row.item.qty);
                     lines.push((i + 1) + '. *' + row.product.name + '*');
                     lines.push('   Qty: ' + row.item.qty + ' x ' + row.product.priceLabel);
-                    lines.push('   Subtotal: ' + money(row.product.price * row.item.qty));
+                    lines.push('   Subtotal: ' + lineText);
                     lines.push('------------------------------');
                 });
 
-                lines.push('*Subtotal:* ' + money(data.subtotal));
-                lines.push('*TOTAL ORDER:* ' + money(data.subtotal));
+                lines.push('*Subtotal:* ' + formatTotal(data));
+                lines.push('*TOTAL ORDER:* ' + formatTotal(data));
                 lines.push('');
                 lines.push('*CUSTOMER DETAILS*');
                 lines.push('Name: ' + customer.name);
@@ -692,8 +700,8 @@
             }
 
             renderSummaryItems(document.getElementById('summary-items-1'), cartData.rows);
-            document.getElementById('summary-subtotal-1').textContent = money(cartData.subtotal);
-            document.getElementById('summary-total-1').textContent = money(cartData.subtotal);
+            document.getElementById('summary-subtotal-1').textContent = formatTotal(cartData);
+            document.getElementById('summary-total-1').textContent = formatTotal(cartData);
 
             showStep('step-details');
 
@@ -756,8 +764,8 @@
                 }
 
                 renderSummaryItems(document.getElementById('summary-items-2'), cartData.rows);
-                document.getElementById('summary-subtotal-2').textContent = money(cartData.subtotal);
-                document.getElementById('summary-total-2').textContent = money(cartData.subtotal);
+                document.getElementById('summary-subtotal-2').textContent = formatTotal(cartData);
+                document.getElementById('summary-total-2').textContent = formatTotal(cartData);
 
                 showStep('step-review');
             });

@@ -43,11 +43,11 @@
     </div>
 </div>
 <header class="navbar">
-            <a href="index.html" class="logo" aria-label="HIPJONG - beranda">
+            <a href="index.html" class="logo" aria-label="HIPJONG - home">
                 <img class="logo-img" src="hipjong-logo-light.png" alt="HIPJONG" width="1000" height="299">
             </a>
 
-            <nav class="nav-links" id="primary-nav" aria-label="Menu utama">
+            <nav class="nav-links" id="primary-nav" aria-label="Main menu">
                 <a href="shop.html">Shop</a>
                 <a href="about.html">About</a>
                 <a href="how-it-works.html">How It Works</a>
@@ -79,7 +79,7 @@
                 </a>
             </div>
 
-            <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -122,13 +122,6 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-decoration left-deco" aria-hidden="true">
-            <img src="batu-mahjong-kiri.png" alt="" loading="lazy">
-        </div>
-        <div class="footer-decoration right-deco" aria-hidden="true">
-            <img src="batu-mahjong-kanan.png" alt="" loading="lazy">
-        </div>
-
         <div class="footer-top reveal-group">
             <div class="footer-column brand-col reveal">
                 <h3 class="footer-logo"><img class="footer-logo-img" src="hipjong-logo.png" alt="HIPJONG" width="1000" height="299" loading="lazy"></h3>
@@ -143,7 +136,7 @@
                     <li><a href="shop.html?cat=mahjong">Mahjong Tables</a></li>
                     <li><a href="shop.html?cat=poker">Poker Tables</a></li>
                     <li><a href="shop.html?cat=billiard">Pool Tables</a></li>
-                    <li><a href="shop.html?cat=foosball">Other Tables</a></li>
+                    <li><a href="shop.html?cat=other">Other Tables</a></li>
                 </ul>
             </div>
 
@@ -228,12 +221,19 @@
                 itemsEl.innerHTML = '';
 
                 let subtotal = 0;
+                let hasTbc = false;
 
                 cart.forEach(function (item) {
                     const product = HIPJONG_PRODUCTS.find(function (p) { return p.id === item.id; });
                     if (!product) return;
 
-                    subtotal += product.price * item.qty;
+                    const isTbc = !product.price || product.price <= 0;
+                    if (isTbc) {
+                        hasTbc = true;
+                    } else {
+                        subtotal += product.price * item.qty;
+                    }
+                    const lineTotalText = isTbc ? product.priceLabel : money(product.price * item.qty);
 
                     const row = document.createElement('div');
                     row.className = 'cart-row';
@@ -249,12 +249,15 @@
                             '<input type="number" class="qty-input" data-id="' + product.id + '" min="1" value="' + item.qty + '" inputmode="numeric">' +
                             '<button type="button" class="qty-plus" data-id="' + product.id + '" aria-label="Increase quantity">+</button>' +
                         '</div>' +
-                        '<div class="cart-row-price">' + money(product.price * item.qty) + '</div>';
+                        '<div class="cart-row-price">' + lineTotalText + '</div>';
                     itemsEl.appendChild(row);
                 });
 
-                document.getElementById('cart-subtotal').textContent = money(subtotal);
-                document.getElementById('cart-total').textContent = money(subtotal);
+                const totalText = hasTbc
+                    ? (subtotal > 0 ? money(subtotal) + ' + Price TBC' : 'Price TBC')
+                    : money(subtotal);
+                document.getElementById('cart-subtotal').textContent = totalText;
+                document.getElementById('cart-total').textContent = totalText;
 
                 itemsEl.querySelectorAll('.cart-row-remove').forEach(function (btn) {
                     btn.addEventListener('click', function () {

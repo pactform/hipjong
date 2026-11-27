@@ -171,14 +171,17 @@
     grid-row: 1 / span 2;
     border-radius: 0;
     overflow: hidden;
-    background-color: var(--cream-deep);
+    background-color: var(--cream);
+    border: 1px solid #EFECE6;
     aspect-ratio: 4 / 3;
 }
 
 .product-gallery img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 1rem;
+    mix-blend-mode: multiply;
 }
 
 #product-thumbs { grid-column: 2; grid-row: 1; }
@@ -340,9 +343,12 @@
 .cart-row img {
     width: 84px;
     height: 84px;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 4px;
     border-radius: 0;
-    background-color: var(--cream-deep);
+    background-color: var(--cream);
+    border: 1px solid #EFECE6;
+    mix-blend-mode: multiply;
 }
 
 .cart-row-name {
@@ -614,18 +620,24 @@ video,
 
 /* Foto selalu mengisi kotaknya penuh — tidak ada sisa ruang
    di tepi yang membuat sudut terlihat "membulat". */
-.card-image-wrapper img,
 .photo-band img,
 .photo-duo img,
 .photo-trio img,
 .photo-mosaic .mosaic-tile img,
 .photo-overlap img,
-.mini-product-img img,
-.checker-image img,
-.product-gallery img {
+.checker-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+}
+
+.card-image-wrapper img,
+.mini-product-img img,
+.product-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     display: block;
 }
 
