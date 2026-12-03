@@ -500,8 +500,15 @@
     text-decoration-color: #221A15;
 }
 
-/* ---- 5. Responsive ---- */
-@media (max-width: 960px) {
+/* ---- 5. Responsive (Tablet -> Mobile) ---- */
+@media (max-width: 1024px) {
+    .hj-faq-grid {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 860px) {
     .hj-faq-bar-inner {
         flex-direction: column;
         align-items: stretch;
@@ -524,14 +531,24 @@
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+    .hj-faq-hero {
+        padding-top: 2rem;
+        padding-bottom: 1.5rem;
+    }
+
+    /* Unstick filter bar on mobile so reading answers has full screen height */
+    .hj-faq-bar {
+        position: static;
+    }
+
     .hj-faq-catalogue {
-        width: 100%;
-        justify-content: center;
+        padding: 0.68rem 1.15rem;
+        font-size: 0.8rem;
     }
 
     .hj-faq-row > summary {
-        font-size: 1rem;
+        font-size: 0.98rem;
         gap: 1rem;
     }
 

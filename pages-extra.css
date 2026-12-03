@@ -379,7 +379,7 @@
 .cart-summary {
     background-color: var(--cream);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: 2px;
     padding: clamp(1.5rem, 3vw, 2rem);
     position: sticky;
     top: calc(var(--nav-h) + 1.5rem);

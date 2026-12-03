@@ -192,7 +192,7 @@
 
             if (resultCountEl) {
                 var n = sorted.length;
-                resultCountEl.textContent = n + (n === 1 ? ' piece' : ' pieces');
+                resultCountEl.textContent = n + (n === 1 ? ' table' : ' tables');
             }
         }
 

@@ -610,28 +610,31 @@
 }
 
 @media (max-width: 600px) {
-    .hiw-page .hiw-catalogue-btn,
+    .hiw-page .hiw-hero {
+        padding-top: 2rem;
+        padding-bottom: 1.75rem;
+    }
+
+    .hiw-page .hiw-catalogue-btn {
+        padding: 0.7rem 1.15rem;
+        font-size: 0.82rem;
+    }
+
     .hiw-page .hiw-cta-btn {
         width: 100%;
         justify-content: center;
     }
 
-    .hiw-page .hiw-rail {
-        display: none;
-    }
-
     .hiw-page .hiw-step {
-        grid-template-columns: 5.5rem minmax(0, 1fr);
+        grid-template-columns: 5.25rem minmax(0, 1fr);
         gap: 0.45rem 1.25rem;
-        padding-block: 1.85rem;
+        padding-block: 1.75rem;
     }
 
     .hiw-page .hiw-step .hiw-tile-stage {
         --tile-w: 58px;
         --tile-h: 78px;
-        --tile-d: 20px;
-        --tile-half-d: 10px;
-        --tile-r: 8px;
+        --tile-r: 9px;
         width: calc(var(--tile-w) + 22px);
         height: calc(var(--tile-h) + 24px);
     }
@@ -641,11 +644,27 @@
     }
 
     .hiw-page .hiw-step h3 {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
     }
 
     .hiw-page .hiw-step p {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .hiw-page .hiw-step {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        justify-items: start;
+        gap: 0.65rem;
+    }
+
+    .hiw-page .hiw-step .hiw-tile-stage,
+    .hiw-page .hiw-step-meta,
+    .hiw-page .hiw-step p {
+        grid-column: 1;
+        grid-row: auto;
     }
 }
 

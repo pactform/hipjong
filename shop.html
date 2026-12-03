@@ -119,24 +119,24 @@
         <div class="shop-toolbar" role="region" aria-label="Filter and sort tables">
             <div class="shop-toolbar-inner">
                 <div class="filter-row" role="group" aria-label="Filter by category">
-                    <button class="filter-chip is-active" type="button" aria-pressed="true">All Tables</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Mahjong Tables</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Pool Tables</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Poker Tables</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Roulette Tables</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Foosball Table</button>
-                    <button class="filter-chip" type="button" aria-pressed="false">Other Tables</button>
+                    <button class="filter-chip is-active" type="button" data-filter-label="All Tables" aria-pressed="true">All</button>
+                    <button class="filter-chip" type="button" data-filter-label="Mahjong Tables" aria-pressed="false">Mahjong</button>
+                    <button class="filter-chip" type="button" data-filter-label="Pool Tables" aria-pressed="false">Pool</button>
+                    <button class="filter-chip" type="button" data-filter-label="Poker Tables" aria-pressed="false">Poker</button>
+                    <button class="filter-chip" type="button" data-filter-label="Roulette Tables" aria-pressed="false">Roulette</button>
+                    <button class="filter-chip" type="button" data-filter-label="Foosball Table" aria-pressed="false">Foosball</button>
+                    <button class="filter-chip" type="button" data-filter-label="Other Tables" aria-pressed="false">Other</button>
                 </div>
 
                 <div class="shop-toolbar-meta">
-                    <span class="shop-result-count" id="shop-result-count" aria-live="polite">47 pieces</span>
+                    <span class="shop-result-count" id="shop-result-count" aria-live="polite">47</span>
                     <label class="shop-sort-wrap" for="shop-sort">
                         <span class="shop-sort-label">Sort</span>
                         <select id="shop-sort" class="shop-sort-select" aria-label="Sort tables">
                             <option value="featured">Featured</option>
-                            <option value="price-asc">Price: Low to High</option>
-                            <option value="price-desc">Price: High to Low</option>
-                            <option value="name-asc">Name: A&ndash;Z</option>
+                            <option value="price-asc">Low to High</option>
+                            <option value="price-desc">High to Low</option>
+                            <option value="name-asc">A&ndash;Z</option>
                         </select>
                     </label>
                 </div>
