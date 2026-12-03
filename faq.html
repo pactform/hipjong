@@ -35,13 +35,14 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pages-extra.css">
     <link rel="stylesheet" href="pages-redesign.css">
+    <link rel="stylesheet" href="faq.css">
     <link rel="stylesheet" href="logo-loader.css">
     <link rel="stylesheet" href="reveal-fix.css">
     <script src="loader.js"></script>
 
     <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="faq-page">
 <!-- Page loader -->
 <div class="page-loader" role="status" aria-live="polite">
     <span class="visually-hidden">Loading&hellip;</span>
@@ -105,78 +106,165 @@
             </button>
         </header>
 
-    <main id="main" class="rd">
-    <!-- Hero -->
-    <section class="rd-hero">
-        <div class="rd-wrap">
-            <div class="rd-hero-grid reveal-group">
-                <div class="reveal">
-                    <span class="eyebrow">FAQ</span>
-                    <h1 class="rd-title">Good questions. <span class="rd-hl">Straight answers.</span></h1>
+    <main id="main">
+    <!-- Minimalist Editorial Hero -->
+    <section class="hj-faq-hero">
+        <div class="hj-faq-wrap">
+            <div class="hj-faq-hero-grid reveal-group">
+                <div class="hj-faq-hero-copy reveal">
+                    <span class="hj-faq-eyebrow">FAQ</span>
+                    <h1 class="hj-faq-title">Good questions. <span>Straight answers.</span></h1>
+                    <p class="hj-faq-lead">Everything you need to know about HIPJONG tables, design, tech, delivery, and care.</p>
                 </div>
-                <div class="rd-hero-side reveal">
-                    <p class="rd-lead">Everything you need to know about HIPJONG tables, design, tech, delivery, and care.</p>
-                    <a href="catalogue.html" class="btn-catalogue">Download Catalogue &rarr;</a>
-                </div>
+                <a href="catalogue.html" class="hj-faq-catalogue reveal">
+                    <span>Download Catalogue</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Daftar pertanyaan dikelompokkan per topik -->
-    <section class="rd-section rd-section--white">
-        <div class="rd-wrap">
-            <div class="rd-faq">
-                <aside class="rd-faq-aside">
-                    <h2>Still curious?</h2>
-                    <p>Can&rsquo;t find your answer? Ask us directly, we&rsquo;re happy to help.</p>
-                    <a href="contact.html" class="btn-white">Contact Us &rarr;</a>
-                </aside>
+    <!-- Sticky Filter & Search Bar -->
+    <div class="hj-faq-bar" role="region" aria-label="Filter and search frequently asked questions">
+        <div class="hj-faq-wrap hj-faq-bar-inner">
+            <div class="hj-faq-tabs" role="group" aria-label="Filter by topic">
+                <button type="button" class="hj-faq-tab is-active" data-category="all" aria-pressed="true">
+                    All <span class="hj-faq-tab-count">7</span>
+                </button>
+                <button type="button" class="hj-faq-tab" data-category="design-tech" aria-pressed="false">
+                    Design &amp; tech <span class="hj-faq-tab-count">3</span>
+                </button>
+                <button type="button" class="hj-faq-tab" data-category="setup-care" aria-pressed="false">
+                    Setup &amp; care <span class="hj-faq-tab-count">2</span>
+                </button>
+                <button type="button" class="hj-faq-tab" data-category="custom-delivery" aria-pressed="false">
+                    Custom &amp; delivery <span class="hj-faq-tab-count">2</span>
+                </button>
+            </div>
 
-                <div class="rd-faq-list">
-                <div class="rd-group">
-                    <h2 class="rd-group-title">Design &amp; tech</h2>
-                    <div class="rd-qs">
-                        <details class="rd-q">
-                            <summary>Can it pass as a regular dining table?</summary>
-                            <p>Better than regular. Every bit of tech is concealed, so what your guests see is beautiful furniture and nothing else.</p>
-                        </details>
-                        <details class="rd-q">
-                            <summary>Is the automatic shuffling loud?</summary>
-                            <p>Ultra-quiet by design. It&rsquo;s engineered for living rooms, so the game never drowns out the gossip.</p>
-                        </details>
-                        <details class="rd-q">
-                            <summary>Will my tiles fit?</summary>
-                            <p>Yes. Universal sizing works with every standard mahjong tile set, so bring the one you already love.</p>
-                        </details>
+            <div class="hj-faq-search">
+                <svg class="hj-faq-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label class="visually-hidden" for="hj-faq-search">Search questions</label>
+                <input id="hj-faq-search" class="hj-faq-search-input" type="search" placeholder="Search questions&hellip;" autocomplete="off">
+                <button type="button" id="hj-faq-clear" class="hj-faq-search-clear" aria-label="Clear search">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main FAQ Body -->
+    <section class="hj-faq-main">
+        <div class="hj-faq-wrap">
+            <div class="hj-faq-grid">
+                <div class="hj-faq-groups">
+                    <div class="hj-faq-group" data-category="design-tech">
+                        <div class="hj-faq-group-head">
+                            <h2 class="hj-faq-group-title">Design &amp; tech</h2>
+                        </div>
+                        <div class="hj-faq-accordion">
+                            <details class="hj-faq-row" open>
+                                <summary>
+                                    <span>Can it pass as a regular dining table?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Better than regular. Every bit of tech is concealed, so what your guests see is beautiful furniture and nothing else.</p>
+                                </div>
+                            </details>
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>Is the automatic shuffling loud?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Ultra-quiet by design. It&rsquo;s engineered for living rooms, so the game never drowns out the gossip.</p>
+                                </div>
+                            </details>
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>Will my tiles fit?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Yes. Universal sizing works with every standard mahjong tile set, so bring the one you already love.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="hj-faq-group" data-category="setup-care">
+                        <div class="hj-faq-group-head">
+                            <h2 class="hj-faq-group-title">Setup &amp; care</h2>
+                        </div>
+                        <div class="hj-faq-accordion">
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>How hard is setup?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Plug in and play. That&rsquo;s the whole setup, no assembly headaches.</p>
+                                </div>
+                            </details>
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>Are the smart components covered?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>3 year warranty. after-sales service is provided for any quality-related issues, excluding damage caused by human factors.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="hj-faq-group" data-category="custom-delivery">
+                        <div class="hj-faq-group-head">
+                            <h2 class="hj-faq-group-title">Custom &amp; delivery</h2>
+                        </div>
+                        <div class="hj-faq-accordion">
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>Can I design something totally custom?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Yes, you can contact us regarding custom inquiries.</p>
+                                </div>
+                            </details>
+                            <details class="hj-faq-row">
+                                <summary>
+                                    <span>Where do you deliver?</span>
+                                    <span class="hj-faq-plus" aria-hidden="true"></span>
+                                </summary>
+                                <div class="hj-faq-panel">
+                                    <p>Anywhere. Just contact us, now.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="hj-faq-empty" id="hj-faq-empty" hidden>
+                        <p>No questions match your search. Try another keyword or reach out to us directly.</p>
+                        <button type="button" id="hj-faq-reset" class="hj-faq-reset">Reset filters</button>
                     </div>
                 </div>
-                <div class="rd-group">
-                    <h2 class="rd-group-title">Setup &amp; care</h2>
-                    <div class="rd-qs">
-                        <details class="rd-q">
-                            <summary>How hard is setup?</summary>
-                            <p>Plug in and play. That&rsquo;s the whole setup, no assembly headaches.</p>
-                        </details>
-                        <details class="rd-q">
-                            <summary>Are the smart components covered?</summary>
-                            <p>3 year warranty. after-sales service is provided for any quality-related issues, excluding damage caused by human factors.</p>
-                        </details>
+
+                <aside class="hj-faq-aside">
+                    <div class="hj-faq-support-card">
+                        <h2>Still curious?</h2>
+                        <p>Can&rsquo;t find your answer? Ask us directly, we&rsquo;re happy to help.</p>
+                        <a href="contact.html" class="hj-faq-contact-btn">
+                            <span>Contact Us</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                </div>
-                <div class="rd-group">
-                    <h2 class="rd-group-title">Custom &amp; delivery</h2>
-                    <div class="rd-qs">
-                        <details class="rd-q">
-                            <summary>Can I design something totally custom?</summary>
-                            <p>Yes, you can contact us regarding custom inquiries.</p>
-                        </details>
-                        <details class="rd-q">
-                            <summary>Where do you deliver?</summary>
-                            <p>Anywhere. Just contact us, now.</p>
-                        </details>
-                    </div>
-                </div>
-                </div>
+                </aside>
             </div>
         </div>
     </section>
@@ -258,6 +346,7 @@
     <script src="search.js" defer></script>
     <script src="forms.js" defer></script>
     <script src="reveal-toggle.js" defer></script>
+    <script src="faq.js" defer></script>
     <script src="chatbot.js" defer></script>
 </body>
 </html>

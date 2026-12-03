@@ -1,123 +1,544 @@
 /* =========================================
-   shop.css - Khusus untuk halaman Shop
+   shop.css — Minimalist Editorial Shop Redesign
+   Scoped to .shop-page so navbar, footer, and other pages remain untouched.
 ========================================= */
 
-.card-image-wrapper {
-    position: relative;
-    background-color: var(--cream, #F8F6F0);
-    border: 1px solid #EFECE6;
+.shop-page main#main {
+    background-color: var(--white, #FFFFFF);
 }
 
-/* Empat foto ditumpuk penuh, bergantian lewat class .is-active (lihat script auto-rotate) */
-.card-image-wrapper .card-photo {
+/* ---- 1. Minimalist Editorial Hero ---- */
+.shop-page .shop-hero {
+    background-color: var(--white, #FFFFFF);
+    padding: clamp(2.75rem, 5.5vw, 4.75rem) var(--pad-x) clamp(2rem, 4vw, 3.25rem);
+    border-bottom: none;
+}
+
+.shop-page .shop-hero-inner {
+    max-width: none;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+}
+
+.shop-page .shop-hero-copy {
+    max-width: 600px;
+    min-width: 0;
+}
+
+.shop-page .shop-hero-copy .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #8A837A;
+    margin-bottom: 1rem;
+}
+
+.shop-page .shop-hero-copy h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    color: var(--text-dark, #221A15);
+    margin: 0 0 0.85rem;
+}
+
+.shop-page .shop-hero-copy p {
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    color: #767068;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 44ch;
+}
+
+/* Architectural catalogue action */
+.shop-page .shop-catalogue-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 2px;
+    border: 1px solid #221A15;
+    background-color: transparent;
+    color: var(--text-dark, #221A15);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.shop-page .shop-catalogue-btn svg {
+    transition: transform 0.2s ease;
+}
+
+.shop-page .shop-catalogue-btn:hover {
+    background-color: var(--text-dark, #221A15);
+    border-color: var(--text-dark, #221A15);
+    color: var(--white, #FFFFFF);
+}
+
+.shop-page .shop-catalogue-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* ---- 2. Sticky Minimalist Filter & Sort Toolbar ---- */
+.shop-page .shop-toolbar {
+    position: sticky;
+    top: var(--shop-nav-h, 68px);
+    z-index: 40;
+    background: #FFFFFF;
+    border-top: 1px solid #ECE8E1;
+    border-bottom: 1px solid #ECE8E1;
+    padding: 0 var(--pad-x);
+}
+
+.shop-page .shop-toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 3.5rem;
+}
+
+.shop-page .filter-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+    margin-bottom: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0;
+}
+
+.shop-page .filter-row::-webkit-scrollbar {
+    display: none;
+}
+
+.shop-page .filter-chip {
+    position: relative;
+    padding: 1rem 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #827B72;
+    cursor: pointer;
+    min-height: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.32rem;
+    transition: color 0.2s ease;
+}
+
+.shop-page .filter-chip::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background-color: var(--text-dark, #221A15);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-page .filter-chip:hover {
+    border-color: transparent;
+    color: var(--text-dark, #221A15);
+}
+
+.shop-page .filter-chip.is-active {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--text-dark, #221A15);
+}
+
+.shop-page .filter-chip.is-active::after {
+    transform: scaleX(1);
+}
+
+.shop-page .filter-chip .chip-count {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #A69F96;
+    font-variant-numeric: tabular-nums;
+}
+
+.shop-page .filter-chip.is-active .chip-count {
+    color: #6E6861;
+}
+
+/* Right side utility: count + sort */
+.shop-page .shop-toolbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+}
+
+.shop-page .shop-result-count {
+    font-size: 0.78rem;
+    color: #8A837A;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.shop-page .shop-sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+}
+
+.shop-page .shop-sort-label {
+    font-size: 0.78rem;
+    color: #8A837A;
+    white-space: nowrap;
+}
+
+.shop-page .shop-sort-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-dark, #221A15);
+    padding: 0.35rem 1.35rem 0.35rem 0.15rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23221A15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.15rem center;
+}
+
+.shop-page .shop-sort-select:focus-visible {
+    outline: 2px solid var(--brand-green, #204C39);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---- 3. Catalog Grid ---- */
+.shop-page .page-content {
+    padding: clamp(2.25rem, 4.5vw, 3.75rem) var(--pad-x) clamp(4.5rem, 9vw, 8rem);
+    background-color: var(--white, #FFFFFF);
+}
+
+.shop-page .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.25rem, 3.6vw, 3.5rem) clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+@media (min-width: 1440px) {
+    .shop-page .collections-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3.5rem 2.25rem;
+    }
+}
+
+/* ---- 4. Minimalist Gallery Card ---- */
+.shop-page .collection-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    cursor: pointer;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.shop-page .card-image-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #F6F4EF;
+    border: 1px solid rgba(34, 26, 21, 0.045);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.shop-page .collection-card:hover .card-image-wrapper {
+    background-color: #F1EEE7;
+    border-color: rgba(34, 26, 21, 0.09);
+}
+
+.shop-page .card-image-wrapper .card-photo {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 0.75rem;
+    padding: clamp(1rem, 2.2vw, 1.85rem);
     mix-blend-mode: multiply;
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     opacity: 0;
     z-index: 1;
-    transition: opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-image-wrapper .card-photo.is-active {
+.shop-page .card-image-wrapper .card-photo.is-active {
     opacity: 1;
     z-index: 2;
 }
 
-/* Placeholder untuk slot foto yang belum diisi - tinggal ganti div ini dengan <img> nanti */
-.card-image-wrapper .photo-placeholder {
+.shop-page .collection-card:hover .card-image-wrapper .card-photo.is-active {
+    transform: scale(1.035);
+}
+
+/* Refined minimalist placeholder */
+.shop-page .card-image-wrapper .photo-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: repeating-linear-gradient(45deg, #EDE9E0, #EDE9E0 10px, #E4DFD4 10px, #E4DFD4 20px);
-    border: 1px dashed #B9B2A4;
+    background: #F4F1EA;
+    border: none;
     text-align: center;
-    padding: 1rem;
+    padding: 1.25rem;
     mix-blend-mode: normal;
     box-sizing: border-box;
 }
 
-.card-image-wrapper .photo-placeholder span {
-    font-size: 0.85rem;
+.shop-page .card-image-wrapper .photo-placeholder span {
+    font-size: 0.72rem;
     font-weight: 500;
-    color: #7A7365;
-    letter-spacing: 0.02em;
+    color: #9A938A;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
-/* Efek Zoom in sedikit saat di-hover (opsional, bisa dihapus kalau tidak suka) */
-.collection-card:hover .card-image-wrapper .card-photo.is-active {
-    transform: scale(1.05);
+/* Subtle angle indicator dots on hover */
+.shop-page .card-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 0.7rem;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
 }
 
-.collection-card a.card-text {
+.shop-page .collection-card:hover .card-dots {
+    opacity: 1;
+}
+
+.shop-page .card-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: rgba(34, 26, 21, 0.24);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.shop-page .card-dot.is-active {
+    background-color: var(--text-dark, #221A15);
+    transform: scale(1.3);
+}
+
+/* Clean Editorial Card Info */
+.shop-page .card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.28rem;
+    padding: 0 0.1rem;
+}
+
+.shop-page .card-info-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.shop-page .card-title-link {
     text-decoration: none;
-    color: inherit;
-    display: block;
+    color: var(--text-dark, #221A15);
+    min-width: 0;
     flex: 1;
 }
 
-/* Mobile 2-column grid so 47 products are easy to scan without endless scrolling */
-@media (max-width: 600px) {
-    .collections-grid {
+.shop-page .card-title-link h3 {
+    font-family: var(--font-display);
+    font-size: clamp(0.88rem, 1vw, 0.96rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    color: var(--text-dark, #221A15);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.shop-page .collection-card:hover .card-title-link h3 {
+    color: var(--brand-green, #204C39);
+}
+
+.shop-page .card-price {
+    display: inline-block;
+    margin-top: 0;
+    font-size: clamp(0.84rem, 0.95vw, 0.9rem);
+    font-weight: 500;
+    color: var(--text-dark, #221A15);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.shop-page .card-info-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.shop-page .card-category {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: #8A837A;
+    letter-spacing: 0.01em;
+}
+
+.shop-page .card-arrow-minimal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #8A837A;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.shop-page .collection-card:hover .card-arrow-minimal,
+.shop-page .collection-card:focus-within .card-arrow-minimal {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text-dark, #221A15);
+}
+
+/* ---- 5. Responsive Breakpoints ---- */
+@media (max-width: 960px) {
+    .shop-page .collections-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem 0.75rem;
+        gap: 2.25rem 1.25rem;
     }
 
-    .card-image-wrapper {
+    .shop-page .shop-toolbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .shop-page .shop-toolbar-meta {
+        justify-content: space-between;
+        padding: 0.65rem 0;
+        border-top: 1px solid #F2EFE9;
+    }
+}
+
+@media (max-width: 720px) {
+    .shop-page .shop-hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.35rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .shop-page .shop-hero {
+        padding-top: 2rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .shop-page .shop-catalogue-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem 1.25rem;
+    }
+
+    .shop-page .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.65rem 0.85rem;
+    }
+
+    .shop-page .card-image-wrapper {
+        aspect-ratio: 1 / 1;
         margin-bottom: 0.7rem;
     }
 
-    .card-image-wrapper .card-photo {
-        padding: 0.4rem;
+    .shop-page .card-image-wrapper .card-photo {
+        padding: 0.65rem;
     }
 
-    .card-info {
-        gap: 0.45rem;
+    .shop-page .card-info-top {
+        flex-direction: column;
         align-items: flex-start;
+        gap: 0.2rem;
     }
 
-    .card-text h3 {
+    .shop-page .card-title-link h3 {
         font-size: 0.82rem;
         line-height: 1.3;
     }
 
-    .card-price {
-        font-size: 0.78rem;
-        margin-top: 0.2rem;
+    .shop-page .card-price {
+        font-size: 0.8rem;
+        color: #595552;
     }
 
-    .card-arrow-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 0.9rem;
+    .shop-page .card-category {
+        font-size: 0.72rem;
+    }
+
+    .shop-page .card-arrow-minimal {
+        display: none;
     }
 }
 
-/* Back-to-top icon button positioned cleanly above floating Ask AI button */
+/* ---- 6. Back-to-top button (Minimalist refined) ---- */
 .hj-back-top {
     position: fixed;
     right: calc(1rem + env(safe-area-inset-right, 0px));
     bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
     z-index: 9980;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.65rem;
+    height: 2.65rem;
     border-radius: 50%;
-    border: 1px solid var(--border-color, #D6D2CA);
-    background: var(--cream, #F8F6F0);
+    border: 1px solid #E4DFD6;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--text-dark, #221A15);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 4px 16px rgba(34, 26, 21, 0.08);
     opacity: 0;
     pointer-events: none;
     transform: translateY(8px);
-    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .hj-back-top.is-visible {
@@ -127,12 +548,23 @@
 }
 
 .hj-back-top:hover {
-    background: var(--white, #FFFFFF);
+    background: var(--text-dark, #221A15);
+    border-color: var(--text-dark, #221A15);
+    color: var(--white, #FFFFFF);
 }
 
 @media (max-width: 480px) {
     .hj-back-top {
         right: calc(0.75rem + env(safe-area-inset-right, 0px));
         bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-page .card-image-wrapper .card-photo,
+    .shop-page .filter-chip::after,
+    .shop-page .card-arrow-minimal,
+    .shop-page .shop-catalogue-btn {
+        transition: none;
     }
 }

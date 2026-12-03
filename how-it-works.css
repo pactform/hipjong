@@ -1,0 +1,672 @@
+/* =========================================================
+   how-it-works.css — Minimalist Editorial Redesign + Real 3D Mahjong Tiles
+   Scoped to .hiw-page so navbar, footer, and other pages remain untouched.
+========================================================= */
+
+.hiw-page main#main {
+    background-color: var(--white, #FFFFFF);
+}
+
+/* ---- 1. Minimalist Editorial Hero ---- */
+.hiw-page .hiw-hero {
+    background-color: var(--white, #FFFFFF);
+    padding: clamp(3rem, 6.5vw, 5.5rem) var(--pad-x) clamp(2.5rem, 5vw, 4.25rem);
+    border-bottom: 1px solid #ECE8E1;
+}
+
+.hiw-page .hiw-wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+}
+
+.hiw-page .hiw-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+    gap: 2rem clamp(2.5rem, 6vw, 5.5rem);
+    align-items: end;
+}
+
+.hiw-page .hiw-hero .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #8A837A;
+    margin-bottom: 1.15rem;
+}
+
+.hiw-page .hiw-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.8vw, 3.55rem);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    color: var(--text-dark, #221A15);
+    max-width: 18ch;
+    text-wrap: balance;
+    margin: 0;
+}
+
+.hiw-page .hiw-title .hiw-hl {
+    display: block;
+    color: var(--brand-green, #204C39);
+    font-style: normal;
+    font-weight: 500;
+}
+
+.hiw-page .hiw-hero-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.65rem;
+}
+
+.hiw-page .hiw-lead {
+    font-size: clamp(0.96rem, 1.1vw, 1.06rem);
+    line-height: 1.68;
+    color: #6E6861;
+    max-width: 38ch;
+    margin: 0;
+}
+
+.hiw-page .hiw-catalogue-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 2px;
+    border: 1px solid #221A15;
+    background-color: transparent;
+    color: var(--text-dark, #221A15);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hiw-page .hiw-catalogue-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.hiw-page .hiw-catalogue-btn:hover {
+    background-color: var(--text-dark, #221A15);
+    border-color: var(--text-dark, #221A15);
+    color: var(--white, #FFFFFF);
+}
+
+.hiw-page .hiw-catalogue-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* Subtle 5-step anchor rail */
+.hiw-page .hiw-rail {
+    margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid #F0ECE5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.hiw-page .hiw-rail a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #7D766D;
+    transition: color 0.2s ease;
+}
+
+.hiw-page .hiw-rail a span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #A8A198;
+    font-variant-numeric: tabular-nums;
+}
+
+.hiw-page .hiw-rail a:hover {
+    color: var(--text-dark, #221A15);
+}
+
+.hiw-page .hiw-rail a:hover span {
+    color: var(--brand-green, #204C39);
+}
+
+/* ---- 2. Steps Section ---- */
+.hiw-page .hiw-steps-section {
+    background-color: #F9F7F2;
+    padding: clamp(2.5rem, 5.5vw, 4.75rem) var(--pad-x) clamp(4rem, 8vw, 7rem);
+}
+
+.hiw-page .hiw-steps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.hiw-page .hiw-steps-hint {
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9A938A;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.hiw-page .hiw-steps-hint::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--brand-green, #204C39);
+    opacity: 0.65;
+}
+
+.hiw-page .hiw-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #E6E1D8;
+}
+
+.hiw-page .hiw-step {
+    display: grid;
+    grid-template-columns: clamp(7.25rem, 11vw, 9.75rem) minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: 1.25rem clamp(1.75rem, 4.5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2.25rem, 4.2vw, 3.5rem);
+    border-bottom: 1px solid #E6E1D8;
+    transition: background-color 0.35s ease;
+}
+
+.hiw-page .hiw-step-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.hiw-page .hiw-step-num {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9A938A;
+    font-variant-numeric: tabular-nums;
+}
+
+.hiw-page .hiw-step h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--text-dark, #221A15);
+    margin: 0;
+    text-wrap: balance;
+    transition: color 0.25s ease;
+}
+
+.hiw-page .hiw-step:hover h3 {
+    color: var(--brand-green, #204C39);
+}
+
+.hiw-page .hiw-step p {
+    font-size: clamp(0.92rem, 1.05vw, 1rem);
+    line-height: 1.72;
+    color: #666059;
+    max-width: 38ch;
+    margin: 0;
+}
+
+/* =========================================================
+   3. REAL 3D MAHJONG TILE COMPONENT
+   Seamless rounded-corner CSS 3D extrusion (ivory front + jade green back),
+   engraved pips, glossy specular sheen, ground shadow, float & flip animations.
+========================================================= */
+.hiw-tile-stage {
+    --tile-w: 84px;
+    --tile-h: 112px;
+    --tile-r: 12px;
+    --tilt-x: 12deg;
+    --tilt-y: -22deg;
+
+    position: relative;
+    width: calc(var(--tile-w) + 38px);
+    height: calc(var(--tile-h) + 38px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.hiw-tile-stage:focus-visible {
+    outline: 2px solid var(--brand-green, #204C39);
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+/* Soft ambient ground shadow */
+.hiw-tile-shadow {
+    display: block;
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: calc(var(--tile-w) * 0.96);
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(34, 26, 21, 0.26) 0%, rgba(34, 26, 21, 0.1) 52%, transparent 76%);
+    filter: blur(5px);
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    animation: hiw-shadow-float 5.2s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+/* Wrapper for idle float */
+.hiw-tile-rig {
+    display: block;
+    position: relative;
+    width: var(--tile-w);
+    height: var(--tile-h);
+    transform-style: preserve-3d;
+    animation: hiw-tile-float 5.2s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+/* The 3D tile object itself — NEVER set opacity or overflow here so preserve-3d never flattens */
+.hiw-tile-3d {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Randomized 3D entrance before scrolling into view (opacity goes on outer .hiw-tile-stage, NOT .hiw-tile-3d) */
+.js .hiw-step:not(.is-dealt) .hiw-tile-stage {
+    opacity: 0;
+}
+
+.js .hiw-step:not(.is-dealt) .hiw-tile-3d {
+    transform:
+        translate3d(var(--ent-x, 0px), var(--ent-y, -48px), var(--ent-z, 60px))
+        rotateX(var(--ent-rx, 160deg))
+        rotateY(var(--ent-ry, -240deg))
+        rotateZ(var(--ent-rz, -22deg))
+        scale(var(--ent-scale, 0.72));
+}
+
+.js .hiw-step:not(.is-dealt) .hiw-tile-shadow {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.35);
+}
+
+/* Springy ceramic-settle entrance when dealt into view */
+.hiw-step.is-dealing .hiw-tile-stage {
+    transition: opacity 0.45s ease var(--ent-delay, 0ms);
+}
+
+.hiw-step.is-dealing .hiw-tile-3d {
+    transition: transform var(--ent-dur, 1.05s) cubic-bezier(0.19, 1.18, 0.32, 1) var(--ent-delay, 0ms);
+}
+
+.hiw-step.is-dealing .hiw-tile-shadow {
+    transition:
+        transform var(--ent-dur, 1.05s) cubic-bezier(0.19, 1.15, 0.32, 1) var(--ent-delay, 0ms),
+        opacity 0.55s ease var(--ent-delay, 0ms);
+}
+
+.hiw-step.is-dealt .hiw-tile-stage {
+    opacity: 1;
+}
+
+/* Hover lift & subtle angle shift */
+.hiw-step:hover .hiw-tile-3d {
+    transform: rotateX(calc(var(--tilt-x) + 4deg)) rotateY(calc(var(--tilt-y) + 12deg)) translateY(-5px);
+}
+
+.hiw-step:hover .hiw-tile-shadow {
+    transform: translateX(-50%) scale(0.86);
+    opacity: 0.72;
+}
+
+/* Interactive click-to-flip 360° spin */
+.hiw-tile-stage.is-spinning .hiw-tile-3d {
+    animation: hiw-tile-spin 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Shared 3D layer base */
+.hiw-face,
+.hiw-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tile-r);
+    pointer-events: none;
+}
+
+.hiw-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* --- FRONT FACE (Glossy Carved Ivory Ceramic) --- */
+.hiw-face--front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(14px);
+    background: linear-gradient(148deg, #FFFFFF 0%, #FAF6EE 52%, #EFE8D9 100%);
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.96),
+        inset 2px 0 3px rgba(255, 255, 255, 0.78),
+        inset 0 -3px 5px rgba(155, 138, 114, 0.24),
+        inset -2px 0 4px rgba(155, 138, 114, 0.18),
+        0 0 0 1px rgba(196, 184, 165, 0.65);
+    padding: 8px;
+    overflow: hidden;
+}
+
+/* Glossy diagonal specular sheen across ivory face */
+.hiw-face--front::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(
+        118deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.72) 48%,
+        rgba(255, 255, 255, 0.14) 56%,
+        transparent 65%
+    );
+    transform: translateX(-65%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.hiw-step:hover .hiw-face--front::before {
+    transform: translateX(65%);
+}
+
+/* Subtle inner carved bevel rim */
+.hiw-face--front::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: calc(var(--tile-r) - 3px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 2px rgba(150, 134, 110, 0.08);
+    pointer-events: none;
+}
+
+/* --- SEAMLESS ROUNDED 3D DEPTH SLICES (Ivory front 60% -> Jade green back 40%) --- */
+.hiw-layer--i1 { transform: translateZ(12px); background: #F1EADA; box-shadow: 0 0 0 1px rgba(186, 173, 152, 0.45); }
+.hiw-layer--i2 { transform: translateZ(10px); background: #EBE3D1; }
+.hiw-layer--i3 { transform: translateZ(8px);  background: #E5DCC8; }
+.hiw-layer--i4 { transform: translateZ(6px);  background: #DFD5BF; }
+.hiw-layer--i5 { transform: translateZ(4px);  background: #D9CEB6; }
+.hiw-layer--i6 { transform: translateZ(2px);  background: #D3C7AE; }
+.hiw-layer--i7 { transform: translateZ(0px);  background: #CBBFA5; }
+/* Iconic two-tone transition into Hipjong Jade Green */
+.hiw-layer--j1 { transform: translateZ(-2px);  background: #245942; }
+.hiw-layer--j2 { transform: translateZ(-4px);  background: #204F3B; }
+.hiw-layer--j3 { transform: translateZ(-6px);  background: #1C4634; }
+.hiw-layer--j4 { transform: translateZ(-8px);  background: #193E2E; }
+.hiw-layer--j5 { transform: translateZ(-10px); background: #163628; }
+.hiw-layer--j6 { transform: translateZ(-12px); background: #132F22; }
+
+/* --- BACK FACE (Iconic Hipjong Jade / Emerald Back) --- */
+.hiw-face--back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(180deg) translateZ(14px);
+    background: linear-gradient(145deg, #2A634B 0%, #1F4D39 55%, #153728 100%);
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.24),
+        inset 0 -3px 6px rgba(8, 24, 17, 0.48),
+        0 0 0 1px rgba(17, 46, 33, 0.75);
+}
+
+.hiw-face--back::before {
+    content: '';
+    width: 60%;
+    height: 70%;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 246, 240, 0.25);
+    background: radial-gradient(circle at center, rgba(248, 246, 240, 0.14) 0%, transparent 72%);
+}
+
+/* Engraved SVG pips inside front face */
+.hiw-pips-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0.75px 0.6px rgba(255, 255, 255, 0.92));
+}
+
+/* Staggered float delays per step */
+.hiw-step:nth-child(1) .hiw-tile-stage { --float-delay: 0s; }
+.hiw-step:nth-child(2) .hiw-tile-stage { --float-delay: -1.1s; }
+.hiw-step:nth-child(3) .hiw-tile-stage { --float-delay: -2.2s; }
+.hiw-step:nth-child(4) .hiw-tile-stage { --float-delay: -3.3s; }
+.hiw-step:nth-child(5) .hiw-tile-stage { --float-delay: -4.4s; }
+
+/* ---- Keyframes ---- */
+@keyframes hiw-tile-float {
+    0%, 100% {
+        transform: translateY(0px) rotateZ(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotateZ(0.8deg);
+    }
+}
+
+@keyframes hiw-shadow-float {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateX(-50%) scale(0.86);
+        opacity: 0.6;
+    }
+}
+
+@keyframes hiw-tile-spin {
+    0% {
+        transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+    }
+    45% {
+        transform: rotateX(calc(var(--tilt-x) + 8deg)) rotateY(calc(var(--tilt-y) + 190deg)) translateY(-10px);
+    }
+    100% {
+        transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + 360deg)) translateY(0);
+    }
+}
+
+/* ---- 4. Minimalist CTA Band ---- */
+.hiw-page .hiw-cta {
+    background-color: var(--terracotta, #AC3A29);
+    padding: clamp(3.5rem, 7.5vw, 6rem) var(--pad-x);
+    color: var(--cream, #F8F6F0);
+}
+
+.hiw-page .hiw-cta-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem 4rem;
+    flex-wrap: wrap;
+}
+
+.hiw-page .hiw-cta-copy {
+    max-width: 580px;
+}
+
+.hiw-page .hiw-cta .eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: rgba(248, 246, 240, 0.78);
+    margin-bottom: 1rem;
+}
+
+.hiw-page .hiw-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    color: var(--cream, #F8F6F0);
+    margin: 0 0 0.85rem;
+    text-wrap: balance;
+}
+
+.hiw-page .hiw-cta p {
+    font-size: clamp(0.92rem, 1.05vw, 1rem);
+    line-height: 1.6;
+    color: rgba(248, 246, 240, 0.86);
+    margin: 0;
+}
+
+.hiw-page .hiw-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 2px;
+    background-color: var(--cream, #F8F6F0);
+    color: var(--text-dark, #221A15);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hiw-page .hiw-cta-btn:hover {
+    background-color: var(--white, #FFFFFF);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(34, 26, 21, 0.18);
+}
+
+/* ---- 5. Responsive Breakpoints ---- */
+@media (max-width: 960px) {
+    .hiw-page .hiw-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .hiw-page .hiw-step {
+        grid-template-columns: 6.75rem minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 0.65rem 1.75rem;
+        align-items: center;
+    }
+
+    .hiw-page .hiw-step .hiw-tile-stage {
+        grid-row: 1 / span 2;
+        --tile-w: 68px;
+        --tile-h: 92px;
+        --tile-d: 22px;
+        --tile-half-d: 11px;
+    }
+
+    .hiw-page .hiw-step-meta {
+        grid-column: 2;
+        align-self: end;
+    }
+
+    .hiw-page .hiw-step p {
+        grid-column: 2;
+        align-self: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .hiw-page .hiw-catalogue-btn,
+    .hiw-page .hiw-cta-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hiw-page .hiw-rail {
+        display: none;
+    }
+
+    .hiw-page .hiw-step {
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        gap: 0.45rem 1.25rem;
+        padding-block: 1.85rem;
+    }
+
+    .hiw-page .hiw-step .hiw-tile-stage {
+        --tile-w: 58px;
+        --tile-h: 78px;
+        --tile-d: 20px;
+        --tile-half-d: 10px;
+        --tile-r: 8px;
+        width: calc(var(--tile-w) + 22px);
+        height: calc(var(--tile-h) + 24px);
+    }
+
+    .hiw-page .hiw-face--front {
+        padding: 6px;
+    }
+
+    .hiw-page .hiw-step h3 {
+        font-size: 1.2rem;
+    }
+
+    .hiw-page .hiw-step p {
+        font-size: 0.88rem;
+    }
+}
+
+/* ---- 6. Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+    .hiw-tile-rig,
+    .hiw-tile-shadow,
+    .hiw-tile-stage.is-spinning .hiw-tile-3d {
+        animation: none !important;
+    }
+
+    .hiw-tile-3d,
+    .hiw-face--front::before {
+        transition: none !important;
+    }
+
+    .js .hiw-step:not(.is-dealt) .hiw-tile-stage {
+        opacity: 1;
+    }
+
+    .js .hiw-step:not(.is-dealt) .hiw-tile-3d {
+        transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    }
+}

@@ -34,102 +34,9 @@
     <link rel="stylesheet" href="logo-loader.css">
     <link rel="stylesheet" href="reveal-fix.css">
     <script src="loader.js"></script>
-    
-    <!-- CSS Khusus Shop (Auto-rotate 4 foto tiap 6 detik) -->
-    <style>
-        .card-image-wrapper {
-            position: relative;
-            display: block;
-            overflow: hidden;
-        }
-
-        .card-image-wrapper .card-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 0.75rem;
-            mix-blend-mode: multiply;
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            z-index: 1;
-            transition: opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-        }
-
-        .card-image-wrapper .card-photo.is-active {
-            opacity: 1;
-            z-index: 2;
-        }
-
-        .card-image-wrapper .photo-placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: repeating-linear-gradient(45deg, #EDE9E0, #EDE9E0 10px, #E4DFD4 10px, #E4DFD4 20px);
-            border: 1px dashed #B9B2A4;
-            text-align: center;
-            padding: 1rem;
-            box-sizing: border-box;
-        }
-
-        .card-image-wrapper .photo-placeholder span {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #7A7365;
-            letter-spacing: 0.02em;
-        }
-
-        .collection-card:hover .card-image-wrapper .card-photo.is-active {
-            transform: scale(1.05);
-        }
-
-        /* Hero Shop: judul di kiri, tombol Download Catalogue di ujung kanan, sejajar judul */
-        .page-hero .page-hero-inner {
-            width: 100%;
-            max-width: none;
-        }
-
-        .page-hero-inner .hero-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            gap: 1rem 2rem;
-        }
-
-        .page-hero-inner .hero-head h1 {
-            margin: 0;
-            min-width: 0;
-        }
-
-        /* Tablet sempit & HP: urutan eyebrow > judul > "One table. Every vibe." > tombol */
-        @media (max-width: 700px) {
-            .page-hero .page-hero-inner {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .page-hero-inner .hero-head { display: contents; }
-
-            .page-hero-inner .eyebrow { order: 1; }
-            .page-hero-inner .hero-head h1 { order: 2; }
-            .page-hero-inner > p { order: 3; }
-            .page-hero-inner .btn-catalogue {
-                order: 4;
-                margin-top: 1.25rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .page-hero-inner .btn-catalogue { align-self: stretch; }
-        }
-    </style>
-
     <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="shop-page">
 <!-- Page loader -->
 <div class="page-loader" role="status" aria-live="polite">
     <span class="visually-hidden">Loading&hellip;</span>
@@ -192,113 +99,67 @@
     </header>
 
     <main id="main">
-        <section class="page-hero">
-            <div class="page-hero-inner reveal-group">
-                <span class="eyebrow reveal">OUR COLLECTION</span>
-                <div class="hero-head">
+        <section class="shop-hero">
+            <div class="shop-hero-inner reveal-group">
+                <div class="shop-hero-copy">
+                    <span class="eyebrow reveal">OUR COLLECTION</span>
                     <h1 class="reveal">Shop all tables</h1>
-                    <a href="catalogue.html" class="btn-catalogue reveal">Download Catalogue &rarr;</a>
+                    <p class="reveal">One table. Every vibe.</p>
                 </div>
-                <p class="reveal">One table. Every vibe.</p>
+                <a href="catalogue.html" class="shop-catalogue-btn reveal">
+                    <span>Download Catalogue</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
             </div>
         </section>
 
-        <section class="page-content">
-            <div class="filter-row reveal-group">
-                <button class="filter-chip is-active reveal" type="button">All Tables</button>
-                <button class="filter-chip reveal" type="button">Mahjong Tables</button>
-                <button class="filter-chip reveal" type="button">Pool Tables</button>
-                <button class="filter-chip reveal" type="button">Poker Tables</button>
-                <button class="filter-chip reveal" type="button">Roulette Tables</button>
-                <button class="filter-chip reveal" type="button">Foosball Table</button>
-                <button class="filter-chip reveal" type="button">Other Tables</button>
-            </div>
+        <div class="shop-toolbar" role="region" aria-label="Filter and sort tables">
+            <div class="shop-toolbar-inner">
+                <div class="filter-row" role="group" aria-label="Filter by category">
+                    <button class="filter-chip is-active" type="button" aria-pressed="true">All Tables</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Mahjong Tables</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Pool Tables</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Poker Tables</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Roulette Tables</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Foosball Table</button>
+                    <button class="filter-chip" type="button" aria-pressed="false">Other Tables</button>
+                </div>
 
+                <div class="shop-toolbar-meta">
+                    <span class="shop-result-count" id="shop-result-count" aria-live="polite">47 pieces</span>
+                    <label class="shop-sort-wrap" for="shop-sort">
+                        <span class="shop-sort-label">Sort</span>
+                        <select id="shop-sort" class="shop-sort-select" aria-label="Sort tables">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name-asc">Name: A&ndash;Z</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <section class="page-content">
             <div class="collections-grid reveal-group">
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
+                <article class="collection-card reveal-scale">
+                    <a href="product.html?id=1" class="card-image-wrapper" aria-label="View PRISM MAHJONG">
                         <img src="Prism1.png" alt="PRISM MAHJONG" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Prism2.png" alt="PRISM MAHJONG - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <img src="Prism3.png" alt="PRISM MAHJONG - view 3" class="card-photo" loading="lazy" decoding="async">
-                        <img src="Prism4.png" alt="PRISM MAHJONG - view 4" class="card-photo" loading="lazy" decoding="async">
-                    </div>
+                    </a>
                     <div class="card-info">
-                        <div class="card-text">
-                            <h3>PRISM MAHJONG</h3>
-                            <p>Automatic. Ultra-quiet.</p>
+                        <div class="card-info-top">
+                            <a href="product.html?id=1" class="card-title-link"><h3>PRISM MAHJONG</h3></a>
                             <span class="card-price">$1,299</span>
                         </div>
-                        <a href="product.html?id=1" class="card-arrow-btn beige" aria-label="View PRISM MAHJONG">&rarr;</a>
-                    </div>
-                </div>
-                
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
-                        <img src="Lucent1.png" alt="LUCENT POOL TABLE" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Lucent2.png" alt="LUCENT POOL TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-text">
-                            <h3>LUCENT POOL TABLE</h3>
-                            <p>Classic game, modern build.</p>
-                            <span class="card-price">$1,499</span>
+                        <div class="card-info-bottom">
+                            <span class="card-category">Mahjong Tables</span>
+                            <a href="product.html?id=1" class="card-arrow-minimal" aria-label="Explore PRISM MAHJONG">Explore <span aria-hidden="true">&rarr;</span></a>
                         </div>
-                        <a href="product.html?id=2" class="card-arrow-btn pink" aria-label="View LUCENT POOL TABLE">&rarr;</a>
                     </div>
-                </div>
-                
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
-                        <img src="eclipse1.png" alt="ECLIPSE POKER TABLE" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="eclipse2.png" alt="ECLIPSE POKER TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-text">
-                            <h3>ECLIPSE POKER TABLE</h3>
-                            <p>Long nights, one more hand.</p>
-                            <span class="card-price">$1,599</span>
-                        </div>
-                        <a href="product.html?id=3" class="card-arrow-btn blue" aria-label="View ECLIPSE POKER TABLE">&rarr;</a>
-                    </div>
-                </div>
-                
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
-                        <img src="Rally1.png" alt="RALLY FOOSBALL TABLE" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="Rally2.png" alt="RALLY FOOSBALL TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-text">
-                            <h3>RALLY FOOSBALL TABLE</h3>
-                            <p>Fast, social, always on.</p>
-                            <span class="card-price">$1,399</span>
-                        </div>
-                        <a href="product.html?id=4" class="card-arrow-btn beige" aria-label="View RALLY FOOSBALL TABLE">&rarr;</a>
-                    </div>
-                </div>
-                
-                <div class="collection-card reveal-scale">
-                    <div class="card-image-wrapper">
-                        <img src="monaco1.png" alt="MONACO ROULETTE TABLE" class="card-photo is-active" loading="lazy" decoding="async">
-                        <img src="monaco2.png" alt="MONACO ROULETTE TABLE - view 2" class="card-photo" loading="lazy" decoding="async">
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                        <div class="card-photo photo-placeholder" aria-hidden="true"><span>Photo Coming Soon</span></div>
-                    </div>
-                    <div class="card-info">
-                        <div class="card-text">
-                            <h3>MONACO ROULETTE TABLE</h3>
-                            <p>More ways to gather.</p>
-                            <span class="card-price">$1,699</span>
-                        </div>
-                        <a href="product.html?id=5" class="card-arrow-btn pink" aria-label="View MONACO ROULETTE TABLE">&rarr;</a>
-                    </div>
-                </div>
+                </article>
             </div>
         </section>
     </main>
@@ -381,29 +242,6 @@
     <script src="forms.js" defer></script>
     <script src="reveal-toggle.js" defer></script>
     <script src="shop-filter.js" defer></script>
-    <script>
-        (function () {
-            'use strict';
-            function ready(fn) {
-                if (document.readyState !== 'loading') fn();
-                else document.addEventListener('DOMContentLoaded', fn);
-            }
-            ready(function () {
-                document.querySelectorAll('.card-image-wrapper').forEach(function (wrap) {
-                    var card = wrap.closest('.collection-card');
-                    var photos = wrap.querySelectorAll('.card-photo');
-                    if (photos.length < 2) return;
-                    var idx = 0;
-                    setInterval(function () {
-                        if (card && card.style.display === 'none') return;
-                        photos[idx].classList.remove('is-active');
-                        idx = (idx + 1) % photos.length;
-                        photos[idx].classList.add('is-active');
-                    }, 6000);
-                });
-            });
-        })();
-    </script>
     <script src="chatbot.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,554 @@
+/* =========================================================
+   product.css — Minimalist Architectural Product Page Redesign
+   Scoped to .product-page so navbar, footer, and other pages remain untouched.
+========================================================= */
+
+.product-page main#main {
+    background-color: #FFFFFF;
+    color: var(--text-dark, #221A15);
+}
+
+.product-page .hj-prod-section {
+    padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad-x) clamp(4.5rem, 8vw, 7.5rem);
+    background-color: #FFFFFF;
+}
+
+.product-page .hj-prod-wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+}
+
+/* ---- 1. Quiet Breadcrumb ---- */
+.product-page .hj-prod-crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: 0.78rem;
+    color: #8A837A;
+}
+
+.product-page .hj-prod-crumb a {
+    color: #6E6861;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.product-page .hj-prod-crumb a:hover {
+    color: #221A15;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.product-page .hj-prod-crumb-sep {
+    color: #C7C0B6;
+}
+
+.product-page .hj-prod-crumb-current {
+    color: #221A15;
+    font-weight: 500;
+}
+
+/* ---- 2. Not Found State ---- */
+.product-page .product-not-found {
+    padding: clamp(4rem, 10vw, 7rem) 0;
+    max-width: 480px;
+}
+
+.product-page .product-not-found .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: #8A837A;
+    margin-bottom: 0.9rem;
+}
+
+.product-page .product-not-found h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: #221A15;
+    margin: 0 0 0.85rem;
+}
+
+.product-page .product-not-found p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #6E6861;
+    margin: 0 0 1.75rem;
+}
+
+/* ---- 3. Main 2-Column Architectural Split ---- */
+.product-page .product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+    gap: clamp(2.25rem, 5.5vw, 5.5rem);
+    align-items: start;
+}
+
+/* Left Column: Gallery + Thumbs stacked cleanly */
+.product-page .hj-prod-media {
+    position: sticky;
+    top: calc(var(--prod-nav-h, 70px) + 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.product-page .product-gallery {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #F6F4EF;
+    border: 1px solid rgba(34, 26, 21, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-page .product-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    mix-blend-mode: multiply;
+    transition: opacity 0.22s ease;
+}
+
+.product-page #product-thumbs {
+    grid-column: auto;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.product-page #product-thumbs button {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0.45rem;
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #F6F4EF;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.product-page #product-thumbs button:hover {
+    background-color: #EFECE5;
+    border-color: #CFC8BC;
+}
+
+.product-page #product-thumbs button.active {
+    border-color: #221A15;
+    background-color: #F2EFE8;
+}
+
+.product-page #product-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+}
+
+/* Right Column: Editorial Info & Purchase Panel */
+.product-page .product-info {
+    grid-column: auto;
+    grid-row: auto;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-top: 0.25rem;
+}
+
+.product-page .product-info .eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #857E75;
+    margin: 0 0 0.75rem;
+}
+
+.product-page .product-info h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #221A15;
+    margin: 0 0 0.6rem;
+}
+
+.product-page .product-tagline {
+    font-size: 0.95rem;
+    color: #6E6861;
+    margin: 0 0 0.85rem;
+}
+
+.product-page .product-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+    font-weight: 500;
+    color: #221A15;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ECE8E1;
+}
+
+.product-page .product-desc {
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: #5C564F;
+    margin: 1.5rem 0 1.85rem;
+}
+
+/* Purchase Controls Row */
+.product-page .hj-prod-purchase {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+}
+
+.product-page .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #D6D0C6;
+    border-radius: 2px;
+    background-color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.product-page .qty-stepper button {
+    width: 40px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: #221A15;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.product-page .qty-stepper button:hover {
+    background-color: #F6F4EF;
+}
+
+.product-page .qty-stepper input {
+    width: 40px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #221A15;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+}
+
+.product-page .qty-stepper input::-webkit-outer-spin-button,
+.product-page .qty-stepper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.product-page #add-to-cart-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border: none;
+    border-radius: 2px;
+    background-color: var(--brand-green, #204C39);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.product-page #add-to-cart-btn:hover {
+    background-color: #163728;
+}
+
+.product-page .hj-prod-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+}
+
+.product-page .hj-prod-back-link {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #6E6861;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.product-page .hj-prod-back-link:hover {
+    color: #221A15;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.product-page .cart-confirm {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--brand-green, #204C39);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.product-page .cart-confirm.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.product-page .cart-confirm a {
+    color: #221A15;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 0.35rem;
+}
+
+/* Specifications & Details List */
+.product-page .hj-prod-specs {
+    border-top: 1px solid #ECE8E1;
+    padding-top: 1.5rem;
+}
+
+.product-page .hj-prod-specs-heading {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #857E75;
+    margin: 0 0 1rem;
+}
+
+.product-page .product-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+}
+
+.product-page .product-features li {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #5C564F;
+    padding-left: 1.15rem;
+    position: relative;
+}
+
+.product-page .product-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 1px;
+    border-radius: 0;
+    background-color: #A8A198;
+}
+
+/* ---- 4. Related Products (Matches Minimalist Shop Grid) ---- */
+.product-page #related-products {
+    margin-top: clamp(4.5rem, 8vw, 7rem);
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+    border-top: 1px solid #ECE8E1;
+}
+
+.product-page .hj-related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.product-page #related-products h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: #221A15;
+    margin: 0;
+}
+
+.product-page .hj-related-all {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #6E6861;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.product-page .hj-related-all:hover {
+    color: #221A15;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.product-page .hj-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+.product-page .hj-related-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: none;
+    background: transparent;
+}
+
+.product-page .hj-related-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #F6F4EF;
+    border: 1px solid rgba(34, 26, 21, 0.045);
+    border-radius: 2px;
+    padding: clamp(0.9rem, 1.8vw, 1.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.product-page .hj-related-card:hover .hj-related-img {
+    background-color: #F0EDE6;
+    border-color: rgba(34, 26, 21, 0.09);
+}
+
+.product-page .hj-related-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-page .hj-related-card:hover .hj-related-img img {
+    transform: scale(1.035);
+}
+
+.product-page .hj-related-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #F4F1EA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+}
+
+.product-page .hj-related-placeholder span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9A938A;
+}
+
+.product-page .hj-related-card-body {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 0.1rem;
+}
+
+.product-page .hj-related-card-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #221A15;
+    transition: color 0.2s ease;
+}
+
+.product-page .hj-related-card:hover .hj-related-card-name {
+    color: var(--brand-green, #204C39);
+}
+
+.product-page .hj-related-card-price {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #5C564F;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ---- 5. Responsive Breakpoints ---- */
+@media (max-width: 960px) {
+    .product-page .product-detail {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .product-page .hj-prod-media {
+        position: static;
+    }
+
+    .product-page .hj-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .product-page .hj-prod-purchase {
+        flex-direction: column;
+    }
+
+    .product-page .qty-stepper {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .product-page .qty-stepper input {
+        flex: 1;
+    }
+
+    .product-page .hj-related-card-body {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .product-page .hj-related-card-name {
+        font-size: 0.82rem;
+    }
+
+    .product-page .hj-related-card-price {
+        font-size: 0.78rem;
+    }
+}

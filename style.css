@@ -3219,3 +3219,219 @@ body.nav-open {
         );
     }
 }
+
+/* =========================================================
+   26. FOOTER REDESIGN — Minimalist Architectural Footer
+   Applies consistently across all pages without touching navbar.
+========================================================= */
+.site-footer {
+    background-color: #F4F1EA;
+    border-top: 1px solid #E2DDD3;
+    padding: clamp(3.75rem, 6.5vw, 5.5rem) var(--pad-x) clamp(2rem, 3.5vw, 2.75rem);
+    color: var(--text-dark, #221A15);
+}
+
+.site-footer .footer-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+    margin-bottom: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+    .site-footer .footer-top {
+        grid-template-columns: 1.85fr 1fr 1fr 1.65fr;
+        gap: clamp(2.5rem, 4.5vw, 4.5rem);
+    }
+}
+
+.site-footer .footer-logo {
+    margin: 0 0 1.25rem;
+}
+
+.site-footer .footer-logo-img {
+    height: clamp(22px, 2.1vw, 27px);
+    width: auto;
+    display: block;
+}
+
+.site-footer .brand-col p {
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: #5E5850;
+    max-width: 32ch;
+    margin: 0 0 0.85rem;
+}
+
+.site-footer .brand-col p:last-child {
+    margin-bottom: 0;
+}
+
+.site-footer .footer-heading {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #857E75;
+    margin: 0 0 1.25rem;
+}
+
+.site-footer .links-col ul li {
+    margin-bottom: 0.1rem;
+}
+
+.site-footer .links-col ul li a {
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: #221A15;
+    padding: 0.34rem 0;
+    text-decoration: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.site-footer .links-col ul li a:hover {
+    color: var(--brand-green, #204C39);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.site-footer .newsletter-col p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: #5E5850;
+    margin: 0 0 1.35rem;
+    max-width: 34ch;
+}
+
+/* Architectural hairline underline form (replaces pill input) */
+.site-footer .newsletter-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #221A15;
+    border-radius: 0;
+    padding: 0.2rem 0 0.45rem;
+    margin-bottom: 1.65rem;
+    max-width: 24rem;
+    transition: border-color 0.2s ease;
+}
+
+.site-footer .newsletter-form:focus-within {
+    border-bottom-color: var(--brand-green, #204C39);
+}
+
+.site-footer .newsletter-form input {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+    color: #221A15;
+}
+
+.site-footer .newsletter-form input::placeholder {
+    color: #8E877E;
+}
+
+.site-footer .newsletter-form button {
+    background-color: transparent;
+    color: #221A15;
+    border: none;
+    border-radius: 0;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.site-footer .newsletter-form button:hover {
+    transform: translateX(3px);
+    color: var(--brand-green, #204C39);
+}
+
+.site-footer .social-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.site-footer .social-icons a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #DCD6CC;
+    border-radius: 2px;
+    color: #221A15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.site-footer .social-icons a svg {
+    width: 15px;
+    height: 15px;
+}
+
+.site-footer .social-icons a:hover {
+    background-color: #221A15;
+    border-color: #221A15;
+    color: #F4F1EA;
+    opacity: 1;
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid #E2DDD3;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem 2rem;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    color: #7B756C;
+}
+
+.site-footer .footer-bottom p {
+    margin: 0;
+}
+
+.site-footer .footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.site-footer .footer-legal a {
+    color: #5E5850;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer .footer-legal a:hover {
+    color: #221A15;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer .legal-tagline {
+    margin-left: 0;
+    color: #8E877E;
+}
+
+@media (max-width: 640px) {
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-footer .footer-legal {
+        gap: 0.75rem 1.25rem;
+    }
+}

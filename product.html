@@ -19,12 +19,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pages-extra.css">
+    <link rel="stylesheet" href="product.css">
     <link rel="stylesheet" href="logo-loader.css">
     <link rel="stylesheet" href="reveal-fix.css">
     <script src="loader.js"></script>
     <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="product-page">
 <div class="page-loader" role="status" aria-live="polite">
     <span class="visually-hidden">Loading&hellip;</span>
     <div class="page-loader-inner">
@@ -86,48 +87,63 @@
         </header>
 
     <main id="main">
-    <section class="page-content" style="padding-top: clamp(2rem, 5vw, 3.5rem);">
-        <!-- Ditampilkan kalau id di URL tidak cocok dengan produk manapun -->
-        <div id="product-not-found" class="product-not-found" style="display:none;">
-            <span class="eyebrow">OOPS</span>
-            <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem;">Product not found</h1>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">This product may have been removed or the link is incorrect.</p>
-            <a href="shop.html" class="btn btn-primary">Back to Shop &rarr;</a>
-        </div>
+    <section class="hj-prod-section">
+        <div class="hj-prod-wrap">
+            <nav id="product-breadcrumb" class="hj-prod-crumb" aria-label="Breadcrumb" style="display:none;">
+                <a href="shop.html">Shop</a>
+                <span class="hj-prod-crumb-sep" aria-hidden="true">/</span>
+                <a id="crumb-category" href="shop.html"></a>
+                <span class="hj-prod-crumb-sep" aria-hidden="true">/</span>
+                <span id="crumb-name" class="hj-prod-crumb-current" aria-current="page"></span>
+            </nav>
 
-        <div id="product-detail" class="product-detail" style="display:none;">
-            <div class="product-gallery">
-                <img id="product-image" src="" alt="">
+            <!-- Shown when URL id does not match any product -->
+            <div id="product-not-found" class="product-not-found" style="display:none;">
+                <span class="eyebrow">OOPS</span>
+                <h1>Product not found</h1>
+                <p>This product may have been removed or the link is incorrect.</p>
+                <a href="shop.html" class="btn btn-primary">Back to Shop &rarr;</a>
             </div>
-            <div id="product-thumbs"></div>
-            <div class="product-info">
-                <span id="product-category" class="eyebrow"></span>
-                <h1 id="product-name"></h1>
-                <p id="product-tagline" class="product-tagline"></p>
-                <p id="product-price" class="product-price"></p>
 
-                <ul id="product-features" class="product-features"></ul>
+            <div id="product-detail" class="product-detail" style="display:none;">
+                <div class="hj-prod-media">
+                    <div class="product-gallery">
+                        <img id="product-image" src="" alt="">
+                    </div>
+                    <div id="product-thumbs"></div>
+                </div>
 
-                <p id="product-desc" class="product-desc"></p>
+                <div class="product-info">
+                    <span id="product-category" class="eyebrow"></span>
+                    <h1 id="product-name"></h1>
+                    <p id="product-tagline" class="product-tagline"></p>
+                    <p id="product-price" class="product-price"></p>
 
-                <div class="qty-row">
-                    <span class="form-note" style="font-family: var(--font-display); font-weight: 600; color: var(--text-dark);">Qty</span>
-                    <div class="qty-stepper">
-                        <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
-                        <input id="qty-input" type="number" min="1" value="1" inputmode="numeric">
-                        <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+                    <p id="product-desc" class="product-desc"></p>
+
+                    <div class="hj-prod-purchase">
+                        <div class="qty-stepper" aria-label="Quantity">
+                            <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+                            <input id="qty-input" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity">
+                            <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button type="button" id="add-to-cart-btn">Add to Cart &rarr;</button>
+                    </div>
+
+                    <div class="hj-prod-secondary">
+                        <a href="shop.html" class="hj-prod-back-link">&larr; Continue Browsing</a>
+                        <p id="cart-confirm" class="cart-confirm">Added to cart. <a href="cart.html">View cart &rarr;</a></p>
+                    </div>
+
+                    <div class="hj-prod-specs">
+                        <h2 class="hj-prod-specs-heading">Details &amp; Specifications</h2>
+                        <ul id="product-features" class="product-features"></ul>
                     </div>
                 </div>
-
-                <div class="add-to-cart-row">
-                    <button type="button" id="add-to-cart-btn" class="btn btn-primary">Add to Cart &rarr;</button>
-                    <a href="shop.html" class="btn btn-outline" style="color: var(--text-dark); border-color: var(--border-color);">Continue Browsing</a>
-                </div>
-                <p id="cart-confirm" class="cart-confirm">Added to cart. <a href="cart.html" style="color: var(--brand-green);">View cart &rarr;</a></p>
             </div>
-        </div>
 
-        <div id="related-products"></div>
+            <div id="related-products"></div>
+        </div>
     </section>
     </main>
 
@@ -223,6 +239,26 @@
 
             document.getElementById('product-detail').style.display = 'grid';
             document.getElementById('product-title-tag').textContent = product.name + ' - HIPJONG';
+
+            var crumbEl = document.getElementById('product-breadcrumb');
+            var crumbCat = document.getElementById('crumb-category');
+            var crumbName = document.getElementById('crumb-name');
+            if (crumbEl && crumbCat && crumbName) {
+                var catKeyMap = {
+                    'mahjong tables': 'mahjong',
+                    'billiard tables': 'billiard',
+                    'poker tables': 'poker',
+                    'roulette tables': 'roulette',
+                    'foosball tables': 'foosball'
+                };
+                var catLower = (product.category || '').toLowerCase();
+                var catSlug = catKeyMap[catLower] || 'other';
+                var displayCat = catLower === 'billiard tables' ? 'Pool Tables' : product.category;
+                crumbCat.textContent = displayCat;
+                crumbCat.href = 'shop.html?cat=' + catSlug;
+                crumbName.textContent = product.name;
+                crumbEl.style.display = 'flex';
+            }
             var mainImgEl = document.getElementById('product-image');
             var firstRealImg = (product.galleryImgs && product.galleryImgs[0]) || product.primaryImg;
             if (firstRealImg) {
