@@ -101,12 +101,44 @@
         </header>
 
     <main id="main" class="rd">
-    <!-- Simbol titik (dipakai ulang oleh ikon batu di halaman ini) -->
+    <!-- Simbol titik terukir (motif batu mahjong suit "dots" 3D) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <symbol id="rd-pip" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="2.5"/>
-            <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
-        </symbol>
+        <defs>
+            <!-- Pip standar: cekungan terukir + cincin enamel + titik tengah -->
+            <symbol id="mj-pip" viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="18" fill="rgba(34,26,21,0.08)"/>
+                <circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="3.2"/>
+                <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.8 2.2" opacity="0.72"/>
+                <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+                <circle cx="18.2" cy="18.2" r="1.6" fill="#FFFDF9" opacity="0.55"/>
+            </symbol>
+            <!-- Pip 1-Tong (Big Coin): medali berlapis klasik-modern -->
+            <symbol id="mj-pip-one" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="rgba(34,26,21,0.06)"/>
+                <circle cx="40" cy="40" r="33" fill="none" stroke="#204C39" stroke-width="3.2"/>
+                <circle cx="40" cy="40" r="26.5" fill="none" stroke="#AC3A29" stroke-width="2.2" stroke-dasharray="4.2 3.2"/>
+                <circle cx="40" cy="40" r="20.5" fill="#AC3A29"/>
+                <circle cx="40" cy="40" r="14.5" fill="none" stroke="#FFFDF9" stroke-width="1.8" opacity="0.9"/>
+                <circle cx="40" cy="40" r="8" fill="#D6973F"/>
+                <circle cx="40" cy="40" r="3.4" fill="#FFFDF9"/>
+            </symbol>
+            <!-- Ikon flip sudut kecil -->
+            <symbol id="mj-flip-icon" viewBox="0 0 20 20">
+                <path d="M4.5 9.5a5.5 5.5 0 0 1 9.5-3.7l1.3 1.3M15.5 4.2v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.5 10.5a5.5 5.5 0 0 1-9.5 3.7l-1.3-1.3M4.5 15.8v-3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <!-- Emblem geometris HIPJONG untuk sisi belakang batu -->
+            <symbol id="mj-back-mark" viewBox="0 0 100 100">
+                <g transform="translate(50 50) rotate(45)">
+                    <rect x="-26" y="-26" width="52" height="52" rx="9" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <rect x="-8" y="-8" width="16" height="16" rx="3" fill="currentColor"/>
+                </g>
+                <circle cx="16" cy="16" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="84" cy="16" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="84" cy="84" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="16" cy="84" r="5" fill="currentColor" opacity="0.65"/>
+            </symbol>
+        </defs>
     </svg>
 
     <section class="hero-full-bleed">
@@ -131,56 +163,181 @@
         </div>
     </section>
 
-    <!-- Prinsip: empat batu (1 titik = desain, 4 titik = empat pemain) -->
-    <section class="rd-section rd-section--cream">
+    <!-- Prinsip: empat batu mahjong 3D interaktif (1 titik = desain, 4 titik = empat pemain) -->
+    <section class="rd-section rd-section--cream mj-section">
         <div class="rd-wrap">
             <div class="rd-split reveal-group">
                 <div class="reveal">
                     <span class="eyebrow">OUR PHILOSOPHY</span>
                     <h2 class="rd-h2">What we believe <span class="hl-green">before we build.</span></h2>
                 </div>
-                <p class="rd-body reveal">A game table shouldn&rsquo;t announce itself as game furniture. It should belong in your home first, then quietly turn every gathering into an event.</p>
+                <div class="mj-intro-side reveal">
+                    <p class="rd-body">A game table shouldn&rsquo;t announce itself as game furniture. It should belong in your home first, then quietly turn every gathering into an event.</p>
+                    <p class="mj-hint" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mj-flip-icon"/></svg>
+                        <span>Tilt to inspect &middot; Click any tile to flip</span>
+                    </p>
+                </div>
             </div>
 
-            <div class="rd-tiles reveal-group">
-                <article class="rd-tile reveal">
-                    <svg class="rd-pips" viewBox="0 0 60 80" aria-hidden="true" focusable="false">
-                        <use href="#rd-pip" class="pip-r" x="17" y="27" width="26" height="26"/>
-                    </svg>
-                    <div>
+            <div class="mj-tiles reveal-group">
+                <!-- Pillar 01: 1-Dot (一筒) / Terracotta Backing -->
+                <article class="mj-pillar reveal">
+                    <div class="mj-stage" data-mj-tile>
+                        <div class="mj-shadow" aria-hidden="true"></div>
+                        <div class="mj-tile mj-tile--terracotta" role="button" tabindex="0" aria-pressed="false" aria-label="One Dot Mahjong tile. Click to flip.">
+                            <span class="mj-slice mj-s1" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s2" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s3" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s4" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s5" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s6" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s7" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s8" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s9" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s10" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s11" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s12" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s13" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s14" aria-hidden="true"></span>
+                            <div class="mj-face mj-face--front">
+                                <div class="mj-glare" aria-hidden="true"></div>
+                                <svg class="mj-pips" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
+                                    <use href="#mj-pip-one" x="11" y="27" width="78" height="78"/>
+                                </svg>
+                            </div>
+                            <div class="mj-face mj-face--back">
+                                <svg class="mj-back-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                    <use href="#mj-back-mark"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mj-pillar-copy">
+                        <span class="mj-pillar-num">01</span>
                         <h3>Design first, always</h3>
                         <p>It has to look extraordinary first. Then perform flawlessly.</p>
                     </div>
                 </article>
-                <article class="rd-tile rd-tile--green reveal">
-                    <svg class="rd-pips" viewBox="0 0 60 80" aria-hidden="true" focusable="false">
-                        <use href="#rd-pip" class="pip-c" x="19" y="10" width="22" height="22"/>
-                        <use href="#rd-pip" class="pip-c" x="19" y="48" width="22" height="22"/>
-                    </svg>
-                    <div>
+
+                <!-- Pillar 02: 2-Dot (二筒) / Jade Green Backing -->
+                <article class="mj-pillar reveal">
+                    <div class="mj-stage" data-mj-tile>
+                        <div class="mj-shadow" aria-hidden="true"></div>
+                        <div class="mj-tile mj-tile--green" role="button" tabindex="0" aria-pressed="false" aria-label="Two Dots Mahjong tile. Click to flip.">
+                            <span class="mj-slice mj-s1" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s2" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s3" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s4" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s5" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s6" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s7" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s8" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s9" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s10" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s11" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s12" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s13" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s14" aria-hidden="true"></span>
+                            <div class="mj-face mj-face--front">
+                                <div class="mj-glare" aria-hidden="true"></div>
+                                <svg class="mj-pips" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
+                                    <use href="#mj-pip" class="pip-g" x="28" y="16" width="44" height="44"/>
+                                    <use href="#mj-pip" class="pip-g" x="28" y="72" width="44" height="44"/>
+                                </svg>
+                            </div>
+                            <div class="mj-face mj-face--back">
+                                <svg class="mj-back-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                    <use href="#mj-back-mark"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mj-pillar-copy">
+                        <span class="mj-pillar-num">02</span>
                         <h3>Smart tech, hidden</h3>
                         <p>High-performance mechanics, concealed inside clean, minimal builds.</p>
                     </div>
                 </article>
-                <article class="rd-tile reveal">
-                    <svg class="rd-pips" viewBox="0 0 60 80" aria-hidden="true" focusable="false">
-                        <use href="#rd-pip" class="pip-b" x="6" y="8" width="18" height="18"/>
-                        <use href="#rd-pip" class="pip-r" x="21" y="31" width="18" height="18"/>
-                        <use href="#rd-pip" class="pip-g" x="36" y="54" width="18" height="18"/>
-                    </svg>
-                    <div>
+
+                <!-- Pillar 03: 3-Dot (三筒) / Warm Gold Backing -->
+                <article class="mj-pillar reveal">
+                    <div class="mj-stage" data-mj-tile>
+                        <div class="mj-shadow" aria-hidden="true"></div>
+                        <div class="mj-tile mj-tile--gold" role="button" tabindex="0" aria-pressed="false" aria-label="Three Dots Mahjong tile. Click to flip.">
+                            <span class="mj-slice mj-s1" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s2" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s3" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s4" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s5" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s6" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s7" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s8" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s9" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s10" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s11" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s12" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s13" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s14" aria-hidden="true"></span>
+                            <div class="mj-face mj-face--front">
+                                <div class="mj-glare" aria-hidden="true"></div>
+                                <svg class="mj-pips" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
+                                    <use href="#mj-pip" class="pip-b" x="10" y="14" width="32" height="32"/>
+                                    <use href="#mj-pip" class="pip-r" x="34" y="50" width="32" height="32"/>
+                                    <use href="#mj-pip" class="pip-g" x="58" y="86" width="32" height="32"/>
+                                </svg>
+                            </div>
+                            <div class="mj-face mj-face--back">
+                                <svg class="mj-back-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                    <use href="#mj-back-mark"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mj-pillar-copy">
+                        <span class="mj-pillar-num">03</span>
                         <h3>No compromise on style</h3>
                         <p>Game furniture that becomes the best-looking piece in your home.</p>
                     </div>
                 </article>
-                <article class="rd-tile rd-tile--blue reveal">
-                    <svg class="rd-pips" viewBox="0 0 60 80" aria-hidden="true" focusable="false">
-                        <use href="#rd-pip" class="pip-c" x="8" y="12" width="18" height="18"/>
-                        <use href="#rd-pip" class="pip-c" x="34" y="12" width="18" height="18"/>
-                        <use href="#rd-pip" class="pip-c" x="8" y="50" width="18" height="18"/>
-                        <use href="#rd-pip" class="pip-c" x="34" y="50" width="18" height="18"/>
-                    </svg>
-                    <div>
+
+                <!-- Pillar 04: 4-Dot (四筒) / Slate Blue Backing -->
+                <article class="mj-pillar reveal">
+                    <div class="mj-stage" data-mj-tile>
+                        <div class="mj-shadow" aria-hidden="true"></div>
+                        <div class="mj-tile mj-tile--blue" role="button" tabindex="0" aria-pressed="false" aria-label="Four Dots Mahjong tile. Click to flip.">
+                            <span class="mj-slice mj-s1" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s2" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s3" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s4" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s5" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s6" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s7" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s8" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s9" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s10" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s11" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s12" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s13" aria-hidden="true"></span>
+                            <span class="mj-slice mj-s14" aria-hidden="true"></span>
+                            <div class="mj-face mj-face--front">
+                                <div class="mj-glare" aria-hidden="true"></div>
+                                <svg class="mj-pips" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
+                                    <use href="#mj-pip" class="pip-b" x="12" y="18" width="34" height="34"/>
+                                    <use href="#mj-pip" class="pip-g" x="54" y="18" width="34" height="34"/>
+                                    <use href="#mj-pip" class="pip-g" x="12" y="80" width="34" height="34"/>
+                                    <use href="#mj-pip" class="pip-b" x="54" y="80" width="34" height="34"/>
+                                </svg>
+                            </div>
+                            <div class="mj-face mj-face--back">
+                                <svg class="mj-back-emblem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                    <use href="#mj-back-mark"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mj-pillar-copy">
+                        <span class="mj-pillar-num">04</span>
                         <h3>Made for gathering</h3>
                         <p>Every detail tuned for better hangs, louder laughs, and longer nights.</p>
                     </div>
@@ -279,5 +436,6 @@
     <script src="reveal-toggle.js" defer></script>
     <script src="testimonials.js" defer></script>
     <script src="chatbot.js" defer></script>
+    <script src="about-tiles.js" defer></script>
 </body>
 </html>

@@ -355,6 +355,295 @@
     .rd .rd-tile p { min-height: calc(3 * 1.6em); }
 }
 
+/* ---------- 6B. PILAR ABOUT = EMPAT BATU MAHJONG 3D REALISTIS ---------- */
+.mj-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 55%, rgba(230, 225, 216, 0.55) 0%, rgba(248, 246, 240, 0) 75%),
+        var(--rd-cream);
+}
+
+.mj-intro-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.mj-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: clamp(0.72rem, 0.85vw, 0.78rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--rd-green);
+    opacity: 0.82;
+}
+
+.mj-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding-top: 0.5rem;
+}
+
+.mj-pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+/* Stage for the compact 3D Mahjong tile — open directly on the cream surface */
+.mj-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(11.5rem, 15vw, 13.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 0.75rem;
+    perspective: 900px;
+    margin-bottom: clamp(1rem, 1.8vw, 1.4rem);
+    background: transparent;
+    border: none;
+}
+
+/* Grounded soft shadow on the tabletop beneath the standing tile */
+.mj-shadow {
+    position: absolute;
+    left: 0.75rem;
+    width: 112px;
+    height: 36px;
+    bottom: clamp(0.6rem, 1.4vw, 1.15rem);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(34, 26, 21, 0.28) 0%, rgba(34, 26, 21, 0.1) 52%, rgba(34, 26, 21, 0) 76%);
+    filter: blur(7px);
+    transform: translate3d(var(--sx, 12px), var(--sy, 4px), 0) scale(var(--ss, 1));
+    transition: transform 0.45s var(--rd-ease), opacity 0.45s var(--rd-ease);
+    pointer-events: none;
+}
+
+.mj-stage.is-hovering .mj-shadow {
+    opacity: 0.85;
+}
+
+/* Authentic Mahjong tile proportions: ~106 x 142 x 42 px (width : height : thickness) */
+.mj-tile {
+    --rx: 12deg;
+    --ry: -28deg;
+    --flip: 0deg;
+    --lift: 0px;
+    --radius: 13px;
+
+    position: relative;
+    width: 106px;
+    height: 142px;
+    border-radius: var(--radius);
+    transform-style: preserve-3d;
+    transform-origin: center center -21px;
+    transform:
+        translate3d(0, var(--lift), 0)
+        rotateX(var(--rx))
+        rotateY(calc(var(--ry) + var(--flip)));
+    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.mj-stage.is-hovering .mj-tile {
+    transition: transform 0.15s ease-out;
+}
+
+.mj-tile.is-flipping {
+    transition: transform 0.72s cubic-bezier(0.22, 0.85, 0.25, 1) !important;
+}
+
+.mj-tile.is-flipped {
+    --flip: 180deg;
+}
+
+.mj-tile:focus-visible .mj-face--front,
+.mj-tile:focus-visible .mj-face--back {
+    outline: 3px solid var(--rd-green);
+    outline-offset: 4px;
+}
+
+/* Four signature HIPJONG two-tone lacquered backings */
+.mj-tile--terracotta {
+    --back-top: #B84331;
+    --back-mid: #A33524;
+    --back-dark: #7F2619;
+}
+
+.mj-tile--green {
+    --back-top: #265943;
+    --back-mid: #1E4836;
+    --back-dark: #143225;
+}
+
+.mj-tile--gold {
+    --back-top: #C7872B;
+    --back-mid: #B27621;
+    --back-dark: #8A5915;
+}
+
+.mj-tile--blue {
+    --back-top: #366B90;
+    --back-mid: #2B5776;
+    --back-dark: #1D3E55;
+}
+
+/* 14 stacked 3px Z-slices = 42px chunky rounded Mahjong tile body:
+   - Front 24px (s1..s8): warm shaded ivory resin
+   - Back 18px (s9..s14): rich colored lacquered backing */
+.mj-slice {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    backface-visibility: visible;
+}
+
+.mj-s1  { transform: translateZ(-3px);  background: linear-gradient(160deg, #F7F2E9 0%, #EDE5D8 55%, #E3D9C9 100%); }
+.mj-s2  { transform: translateZ(-6px);  background: linear-gradient(160deg, #F4EFE5 0%, #E9E0D2 55%, #DFD4C3 100%); }
+.mj-s3  { transform: translateZ(-9px);  background: linear-gradient(160deg, #F1ECE1 0%, #E5DCCD 55%, #DBD0BE 100%); }
+.mj-s4  { transform: translateZ(-12px); background: linear-gradient(160deg, #EEE8DC 0%, #E2D8C8 55%, #D7CCB9 100%); }
+.mj-s5  { transform: translateZ(-15px); background: linear-gradient(160deg, #EBE5D8 0%, #DFD5C4 55%, #D3C8B4 100%); }
+.mj-s6  { transform: translateZ(-18px); background: linear-gradient(160deg, #E8E1D4 0%, #DBD1BF 55%, #CFC3AF 100%); }
+.mj-s7  { transform: translateZ(-21px); background: linear-gradient(160deg, #E5DECf 0%, #D8CDBA 55%, #CBBFA9 100%); }
+.mj-s8  { transform: translateZ(-24px); background: linear-gradient(160deg, #E0D8C8 0%, #D2C6B2 55%, #C5B8A1 100%); box-shadow: inset 0 0 0 1px rgba(34, 26, 21, 0.08); }
+
+.mj-s9  { transform: translateZ(-27px); background: linear-gradient(160deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%); }
+.mj-s10 { transform: translateZ(-30px); background: linear-gradient(160deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%); }
+.mj-s11 { transform: translateZ(-33px); background: linear-gradient(160deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%); }
+.mj-s12 { transform: translateZ(-36px); background: linear-gradient(160deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%); }
+.mj-s13 { transform: translateZ(-39px); background: linear-gradient(160deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%); }
+.mj-s14 { transform: translateZ(-42px); background: var(--back-dark); }
+
+/* Front & back faces */
+.mj-face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+/* Front Face: smooth beveled porcelain ivory with carved dots only */
+.mj-face--front {
+    transform: translateZ(0.5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: linear-gradient(148deg, #FFFDFB 0%, #FAF5EC 58%, #EFE7D9 100%);
+    border: 1px solid rgba(34, 26, 21, 0.09);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.96),
+        inset 2px 0 1px rgba(255, 255, 255, 0.72),
+        inset 0 -3px 6px rgba(34, 26, 21, 0.07),
+        inset -2px 0 5px rgba(34, 26, 21, 0.04);
+}
+
+/* Specular porcelain sheen */
+.mj-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle 110px at var(--mx, 28%) var(--my, 20%),
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.2) 40%,
+        rgba(255, 255, 255, 0) 72%
+    );
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.mj-stage.is-hovering .mj-glare {
+    opacity: 0.92;
+}
+
+.mj-pips {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 1.5px 2px rgba(34, 26, 21, 0.14));
+}
+
+.mj-pips .pip-g { color: var(--rd-green); }
+.mj-pips .pip-r { color: var(--rd-red); }
+.mj-pips .pip-b { color: var(--rd-blue); }
+
+/* Back Face: glossy lacquered jade/terracotta/gold/blue back */
+.mj-face--back {
+    transform: translateZ(-42.5px) rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: linear-gradient(148deg, var(--back-top) 0%, var(--back-mid) 55%, var(--back-dark) 100%);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.mj-face--back::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 246, 240, 0.26);
+    pointer-events: none;
+}
+
+.mj-back-emblem {
+    width: 52px;
+    height: 52px;
+    color: rgba(248, 246, 240, 0.52);
+}
+
+/* Editorial copy cleanly below each 3D Mahjong tile */
+.mj-pillar-copy {
+    width: 100%;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--rd-line);
+}
+
+.mj-pillar-num {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-display);
+    font-size: clamp(0.66rem, 0.8vw, 0.74rem);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--rd-green);
+    opacity: 0.78;
+}
+
+.rd .mj-pillar-copy h3 {
+    margin-bottom: 0.45rem;
+    font-size: var(--rd-fs-h3);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--rd-ink);
+}
+
+.rd .mj-pillar-copy p {
+    font-size: var(--rd-fs-body);
+    line-height: 1.62;
+    color: var(--rd-muted);
+}
+
 /* ---------- 7. LANGKAH HOW IT WORKS ---------- */
 .rd-steps {
     border-top: 1px solid var(--rd-line);
@@ -362,11 +651,71 @@
 
 .rd-step {
     display: grid;
-    grid-template-columns: clamp(3.75rem, 6vw, 5.25rem) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: clamp(5.5rem, 8.5vw, 7.25rem) minmax(0, 1.1fr) minmax(0, 1fr);
     gap: 0 clamp(1.5rem, 4vw, 4.5rem);
     align-items: center;
-    padding-block: clamp(1.25rem, 2.6vw, 2.1rem);
+    padding-block: clamp(1.5rem, 2.8vw, 2.4rem);
     border-bottom: 1px solid var(--rd-line);
+}
+
+/* Compact 3D Mahjong tile stage inside How It Works rows (no outer box) */
+.mj-stage--step {
+    width: 100%;
+    height: clamp(6.75rem, 9vw, 8rem);
+    justify-content: center;
+    padding-left: 0;
+    margin-bottom: 0;
+    perspective: 750px;
+}
+
+.mj-stage--step .mj-shadow {
+    left: 50%;
+    width: 74px;
+    height: 24px;
+    bottom: 2px;
+    margin-left: -37px;
+    filter: blur(5px);
+}
+
+.mj-tile--sm {
+    --radius: 10px;
+    width: 72px;
+    height: 96px;
+    transform-origin: center center -14px;
+}
+
+.mj-tile--sm .mj-s1  { transform: translateZ(-2px); }
+.mj-tile--sm .mj-s2  { transform: translateZ(-4px); }
+.mj-tile--sm .mj-s3  { transform: translateZ(-6px); }
+.mj-tile--sm .mj-s4  { transform: translateZ(-8px); }
+.mj-tile--sm .mj-s5  { transform: translateZ(-10px); }
+.mj-tile--sm .mj-s6  { transform: translateZ(-12px); }
+.mj-tile--sm .mj-s7  { transform: translateZ(-14px); }
+.mj-tile--sm .mj-s8  { transform: translateZ(-16px); }
+.mj-tile--sm .mj-s9  { transform: translateZ(-18px); }
+.mj-tile--sm .mj-s10 { transform: translateZ(-20px); }
+.mj-tile--sm .mj-s11 { transform: translateZ(-22px); }
+.mj-tile--sm .mj-s12 { transform: translateZ(-24px); }
+.mj-tile--sm .mj-s13 { transform: translateZ(-26px); }
+.mj-tile--sm .mj-s14 { transform: translateZ(-28px); }
+
+.mj-tile--sm .mj-face--front {
+    padding: 5px;
+}
+
+.mj-tile--sm .mj-face--back {
+    transform: translateZ(-28.5px) rotateY(180deg);
+    padding: 7px;
+}
+
+.mj-tile--sm .mj-face--back::after {
+    inset: 5px;
+    border-radius: 6px;
+}
+
+.mj-tile--sm .mj-back-emblem {
+    width: 34px;
+    height: 34px;
 }
 
 .rd-step-tile {
@@ -523,9 +872,15 @@
     .rd-tile .rd-pips { width: clamp(4.75rem, 12vw, 7rem); }
 }
 
-/* ≤1024px: tablet lanskap & half view lebar */
+/* ≤1024px: batu mahjong 3D jadi 2 × 2 */
 @media (max-width: 1024px) {
     .rd-figure-frame { aspect-ratio: 16 / 8; }
+
+    .mj-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3.5vw, 2.25rem);
+    }
+    .mj-stage { height: clamp(12.5rem, 24vw, 14.5rem); }
 }
 
 /* ≤900px: tablet portrait */
@@ -550,7 +905,7 @@
 
     /* Langkah: batu di kiri, judul + teks bertumpuk di kanan */
     .rd-step {
-        grid-template-columns: clamp(3.25rem, 11vw, 4.25rem) minmax(0, 1fr);
+        grid-template-columns: clamp(4.75rem, 16vw, 6rem) minmax(0, 1fr);
         grid-template-areas:
             "tile title"
             "tile text";
@@ -558,7 +913,8 @@
         gap: 0.4rem clamp(1.1rem, 4vw, 1.75rem);
     }
 
-    .rd-step-tile { grid-area: tile; }
+    .rd-step-tile,
+    .mj-stage--step { grid-area: tile; }
     .rd .rd-step h3 { grid-area: title; }
     .rd .rd-step p { grid-area: text; max-width: none; }
 }
@@ -569,6 +925,12 @@
 
     .rd-tiles { grid-template-columns: minmax(0, 1fr); }
     .rd-tile { aspect-ratio: auto; min-height: 17rem; }
+
+    .mj-tiles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+    .mj-stage { height: 13rem; }
 
     .rd-figure-cap { flex-direction: column; gap: 0.15rem; }
 
@@ -592,7 +954,11 @@
 @media (prefers-reduced-motion: reduce) {
     .rd-q summary,
     .rd-q summary::after,
-    .rd-q::details-content {
+    .rd-q::details-content,
+    .mj-tile,
+    .mj-shadow,
+    .mj-glare,
+    .mj-flip-cue {
         transition: none;
     }
 }
